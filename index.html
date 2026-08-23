@@ -1,3177 +1,1292 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
-<title>Quiz Rank — Made by STUDENT KRISH</title>
+<title>Quiz Rank — Made by KRISH</title>
 
 <style>
-:root{
-  --bg:#070b18;
-  --card:#10172b;
-  --text:#f7f8ff;
-  --muted:#9ca7c3;
-  --purple:#7c3aed;
-  --cyan:#22d3ee;
-  --gold:#fbbf24;
-  --green:#16a34a;
-  --red:#dc2626;
-  --line:#26304b;
-}
-
-*{
-  box-sizing:border-box;
-}
-
+*{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:radial-gradient(circle at top,#17204a 0,#070b18 45%);
-  color:var(--text);
+margin:0;font-family:Arial,sans-serif;color:#fff;
+background:radial-gradient(circle at top,#18245a,#070b18 55%);
 }
-
-button,input,select,textarea{
-  font:inherit;
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1100px;margin:auto;min-height:100vh}
+header{
+padding:20px;display:flex;justify-content:space-between;
+align-items:center;gap:15px;flex-wrap:wrap
 }
-
-button{
-  cursor:pointer;
-}
-
-.app{
-  max-width:1100px;
-  margin:auto;
-  min-height:100vh;
-}
-
-.top{
-  padding:22px 18px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
 .logo{
-  width:52px;
-  height:52px;
-  border-radius:16px;
-  background:linear-gradient(135deg,#fbbf24,#7c3aed);
-  display:grid;
-  place-items:center;
-  font-weight:900;
-  font-size:22px;
+width:50px;height:50px;border-radius:15px;
+display:grid;place-items:center;font-weight:bold;font-size:20px;
+background:linear-gradient(135deg,#fbbf24,#7c3aed)
 }
-
-.brand h1{
-  margin:0;
-  font-size:23px;
+.brand{display:flex;gap:12px;align-items:center}
+.brand h1{margin:0}.muted{color:#9ca7c3}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+button{
+border:0;border-radius:11px;padding:11px 15px;
+background:#202b49;color:white;font-weight:bold
 }
-
-.brand small{
-  color:var(--muted);
-}
-
-.nav{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.nav button,
-.btn{
-  border:0;
-  border-radius:12px;
-  padding:11px 15px;
-  background:#1b2542;
-  color:#fff;
-  font-weight:700;
-}
-
-.btn.primary{
-  background:linear-gradient(135deg,#7c3aed,#4f46e5);
-}
-
-.btn.gold{
-  background:linear-gradient(135deg,#f59e0b,#eab308);
-  color:#201600;
-}
-
-.btn.green{
-  background:#15803d;
-}
-
-.btn.danger{
-  background:#b91c1c;
-}
-
-.page{
-  padding:8px 18px 40px;
-}
-
-.hero{
-  display:grid;
-  grid-template-columns:1.25fr .75fr;
-  gap:18px;
-}
-
+.primary{background:linear-gradient(135deg,#7c3aed,#4f46e5)}
+.green{background:#15803d}
+.red{background:#b91c1c}
+.gold{background:#eab308;color:#201600}
+main{padding:10px 18px 40px}
+section{margin-bottom:18px}
 .card{
-  background:linear-gradient(145deg,#111a30,#0d1426);
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:22px;
-  box-shadow:0 15px 45px #0005;
+background:linear-gradient(145deg,#111a30,#0d1426);
+border:1px solid #26304b;border-radius:20px;
+padding:22px;box-shadow:0 15px 40px #0005
 }
-
-.hero h2{
-  font-size:42px;
-  margin:8px 0;
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.field{margin:12px 0}
+label{display:block;margin-bottom:6px;color:#cbd5e1}
+input,select,textarea{
+width:100%;padding:13px;border-radius:11px;
+border:1px solid #34415f;background:#080f20;color:white;
+outline:none
 }
-
-.hero p{
-  color:var(--muted);
-  font-size:17px;
-  line-height:1.6;
-}
-
-.made{
-  display:inline-block;
-  margin-top:12px;
-  border:1px solid #8b5cf6;
-  padding:9px 14px;
-  border-radius:12px;
-  font-weight:800;
-  color:#fbbf24;
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin-top:18px;
-}
-
-.stat{
-  background:#0a1020;
-  border:1px solid var(--line);
-  padding:15px;
-  border-radius:15px;
-}
-
-.stat b{
-  font-size:24px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:16px;
-}
-
-.grid3{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-
-.field{
-  margin:10px 0;
-}
-
-.field label{
-  display:block;
-  color:#c8d0e5;
-  font-size:14px;
-  margin-bottom:7px;
-}
-
-.field input,
-.field select,
-.field textarea{
-  width:100%;
-  padding:13px;
-  border-radius:12px;
-  border:1px solid #303b59;
-  background:#0a1020;
-  color:#fff;
-  outline:none;
-}
-
-.field textarea{
-  min-height:100px;
-  resize:vertical;
-}
-
-.hidden{
-  display:none!important;
-}
-
-.room{
-  font-size:40px;
-  letter-spacing:7px;
-  text-align:center;
-  color:#fbbf24;
-  font-weight:900;
-}
-
-.xp{
-  height:10px;
-  background:#222b43;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.xp>i{
-  display:block;
-  height:100%;
-  background:linear-gradient(90deg,#7c3aed,#22d3ee);
-  width:0%;
-}
-
-.rankbox{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-
-.rankmini{
-  background:#0a1020;
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:16px;
-}
-
-.rankmini b{
-  font-size:30px;
-}
-
-.question{
-  font-size:25px;
-  line-height:1.35;
-  margin:20px 0;
-}
-
-.option{
-  display:block;
-  width:100%;
-  text-align:left;
-  margin:10px 0;
-  padding:14px;
-  border-radius:13px;
-  border:2px solid #293451;
-  background:#0a1020;
-  color:#fff;
-}
-
-.option.selected{
-  border-color:#8b5cf6;
-  background:#1d1740;
-}
-
-.timer{
-  float:right;
-  font-size:25px;
-  color:#fb7185;
-  font-weight:900;
-}
-
-.table{
-  width:100%;
-  border-collapse:collapse;
-}
-
-.table th,
-.table td{
-  padding:12px 8px;
-  border-bottom:1px solid var(--line);
-  text-align:left;
-}
-
+textarea{min-height:100px}
+.hidden{display:none!important}
+.hero h2{font-size:42px}
 .tag{
-  display:inline-block;
-  padding:6px 9px;
-  border-radius:99px;
-  background:#1a2440;
-  color:#cbd5e1;
-  font-size:12px;
+display:inline-block;background:#1c2745;padding:7px 10px;
+border-radius:20px;font-size:12px
 }
-
-.footer{
-  text-align:center;
-  color:#74809e;
-  padding:20px;
+.stat{
+background:#091020;border:1px solid #26304b;
+border-radius:14px;padding:15px
 }
-
+.room{
+font-size:40px;text-align:center;color:#fbbf24;
+font-weight:bold;letter-spacing:6px;margin:15px 0
+}
+.rankbox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rank{
+background:#091020;border:1px solid #26304b;
+padding:16px;border-radius:14px
+}
+.rank b{font-size:28px}
+.xp{height:10px;background:#222b43;border-radius:20px;overflow:hidden}
+.xp i{
+display:block;height:100%;width:0;
+background:linear-gradient(90deg,#7c3aed,#22d3ee)
+}
+.option{
+display:block;width:100%;text-align:left;margin:9px 0;
+border:2px solid #293451;background:#091020
+}
+.option.selected{border-color:#8b5cf6;background:#211747}
+.question{font-size:24px;line-height:1.4;margin:20px 0}
+.timer{float:right;color:#fb7185;font-size:20px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 7px;border-bottom:1px solid #26304b;text-align:left}
 .toast{
-  position:fixed;
-  bottom:20px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#111827;
-  border:1px solid #334155;
-  padding:12px 18px;
-  border-radius:12px;
-  display:none;
-  z-index:1000;
-  max-width:90%;
-  text-align:center;
+position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+background:#111827;border:1px solid #475569;padding:12px 18px;
+border-radius:12px;display:none;z-index:999
 }
-
-.authbox{
-  max-width:500px;
-  margin:30px auto;
-}
-
-.smalltext{
-  color:var(--muted);
-  font-size:14px;
-}
-
-.userbox{
-  background:#0a1020;
-  border:1px solid var(--line);
-  padding:15px;
-  border-radius:15px;
-  margin-bottom:15px;
-}
-
-.success{
-  color:#4ade80;
-}
-
-.error{
-  color:#fb7185;
-}
-
-@media(max-width:760px){
-
-  .hero,
-  .grid,
-  .grid3{
-    grid-template-columns:1fr;
-  }
-
-  .hero h2{
-    font-size:32px;
-  }
-
-  .stats{
-    grid-template-columns:1fr;
-  }
-
-  .top{
-    align-items:flex-start;
-    flex-direction:column;
-  }
-
-  .nav{
-    width:100%;
-  }
-
-  .room{
-    font-size:31px;
-  }
-
-  .rankbox{
-    grid-template-columns:1fr;
-  }
+footer{text-align:center;color:#74809e;padding:20px}
+@media(max-width:700px){
+.grid,.rankbox,.grid3{grid-template-columns:1fr}
+.hero h2{font-size:32px}
+header{flex-direction:column;align-items:flex-start}
 }
 </style>
 </head>
 
 <body>
-
 <div class="app">
 
-<header class="top">
+<header>
+<div class="brand">
+<div class="logo">QR</div>
+<div>
+<h1>QUIZ RANK</h1>
+<div class="muted">Play • Level Up • Rank High</div>
+</div>
+</div>
 
-  <div class="brand">
-
-    <div class="logo">
-      QR
-    </div>
-
-    <div>
-      <h1>QUIZ RANK</h1>
-      <small>Play • Level Up • Rank High</small>
-    </div>
-
-  </div>
-
-  <div class="nav">
-
-    <button onclick="go('home')">
-      Home
-    </button>
-
-    <button onclick="go('join')">
-      Join Tuition
-    </button>
-
-    <button onclick="go('leader')">
-      Leaderboard
-    </button>
-
-    <button id="profileNav"
-            class="hidden"
-            onclick="go('student')">
-      Profile
-    </button>
-
-    <button id="teacherNav"
-            class="hidden"
-            onclick="go('teacher')">
-      Teacher
-    </button>
-
-    <button id="loginNav"
-            onclick="go('auth')">
-      Login
-    </button>
-
-    <button id="logoutNav"
-            class="hidden"
-            onclick="logout()">
-      Logout
-    </button>
-
-  </div>
-
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('join')">Join Tuition</button>
+<button onclick="show('leader')">Leaderboard</button>
+<button id="loginBtn" onclick="show('auth')">Login / Signup</button>
+<button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
+</nav>
 </header>
 
-
-<main class="page">
-
+<main>
 
 <!-- HOME -->
+<section id="home">
+<div class="grid">
 
-<section id="home" class="hero">
+<div class="card">
+<span class="tag">🎓 TUITION COMPETITION PLATFORM</span>
+<h2>Quiz दो.<br><span style="color:#fbbf24">Level बढ़ाओ.</span><br>Rank ऊपर करो. 🏆</h2>
 
-  <div class="card">
+<p class="muted">
+Students tuition code से जुड़ेंगे, MCQ solve करेंगे,
+XP कमाएँगे और leaderboard में rank पाएँगे।
+</p>
 
-    <span class="tag">
-      🎓 TUITION COMPETITION PLATFORM
-    </span>
+<div class="tag">MADE BY KRISH</div>
+</div>
 
-    <h2>
-      Quiz दो.<br>
-      <span style="color:#fbbf24">
-        Level बढ़ाओ.
-      </span><br>
-      Rank ऊपर करो. 🏆
-    </h2>
+<div class="card">
+<h2>🚀 QuizRank</h2>
+<p class="muted">अपना account बनाकर शुरू करें।</p>
+<button class="primary" onclick="show('auth')">Login / Signup</button>
+<button onclick="show('join')">Join Tuition</button>
+</div>
 
-    <p>
-      हर Tuition अपना code बनाएगी।
-      Students code से जुड़ेंगे,
-      MCQ solve करेंगे, XP कमाएँगे
-      और leaderboard में ऊपर जाएँगे।
-    </p>
-
-    <span class="made">
-      MADE BY KRISH
-    </span>
-
-    <div class="stats">
-
-      <div class="stat">
-        <b>MCQ</b><br>
-        <small>Practice</small>
-      </div>
-
-      <div class="stat">
-        <b>XP ⚡</b><br>
-        <small>Level System</small>
-      </div>
-
-      <div class="stat">
-        <b>🏆 Rank</b><br>
-        <small>Competition</small>
-      </div>
-
-    </div>
-
-  </div>
-
-
-  <div class="card">
-
-    <h3>
-      🚀 QuizRank
-    </h3>
-
-    <p style="color:#9ca7c3">
-      Account बनाओ, Tuition join करो
-      और quiz खेलो।
-    </p>
-
-    <button class="btn primary"
-            onclick="go('auth')">
-      Login / Signup
-    </button>
-
-    <button class="btn"
-            onclick="go('join')">
-      Join Tuition →
-    </button>
-
-  </div>
-
+</div>
 </section>
-
 
 
 <!-- AUTH -->
+<section id="auth" class="card hidden">
 
-<section id="auth"
-         class="card authbox hidden">
+<h2>🔐 Account</h2>
 
-  <h2>
-    🔐 QuizRank Account
-  </h2>
+<div class="field">
+<label>Account Type</label>
+<select id="role">
+<option value="student">👨‍🎓 Student</option>
+<option value="teacher">👨‍🏫 Teacher</option>
+</select>
+</div>
 
-  <p class="smalltext">
-    Email और password से account बनाएं
-    या login करें।
-  </p>
+<div class="field">
+<label>Name</label>
+<input id="name" placeholder="आपका नाम">
+</div>
 
+<div class="field">
+<label>Email</label>
+<input id="email" type="email" placeholder="example@gmail.com">
+</div>
 
-  <div class="field">
+<div class="field">
+<label>Password</label>
+<input id="password" type="password" placeholder="कम से कम 6 characters">
+</div>
 
-    <label>
-      Name
-    </label>
+<button class="primary" onclick="signup()">Create Account</button>
+<button onclick="login()">Login</button>
+<br><br>
+<button class="gold" onclick="googleLogin()">🔵 Continue with Google</button>
 
-    <input id="authName"
-           placeholder="आपका नाम">
-
-  </div>
-
-
-  <div class="field">
-
-    <label>
-      Email
-    </label>
-
-    <input id="authEmail"
-           type="email"
-           placeholder="example@gmail.com">
-
-  </div>
-
-
-  <div class="field">
-
-    <label>
-      Password
-    </label>
-
-    <input id="authPassword"
-           type="password"
-           placeholder="कम से कम 6 characters">
-
-  </div>
-
-
-  <div class="field">
-
-    <label>
-      Account Type
-    </label>
-
-    <select id="authRole">
-
-      <option value="student">
-        Student
-      </option>
-
-      <option value="teacher">
-        Teacher
-      </option>
-
-    </select>
-
-  </div>
-
-
-  <button class="btn primary"
-          onclick="signup()">
-
-    Create Account
-
-  </button>
-
-
-  <button class="btn"
-          onclick="login()">
-
-    Login
-
-  </button>
-
-
-  <p id="authStatus"
-     class="smalltext">
-  </p>
+<p id="authMsg" class="muted"></p>
 
 </section>
-
-
-
-<!-- JOIN TUITION -->
-
-<section id="join"
-         class="card hidden">
-
-  <h2>
-    🏫 Join Your Tuition
-  </h2>
-
-  <p class="smalltext">
-    Teacher द्वारा दिया गया
-    6 digit Tuition Code डालें।
-  </p>
-
-
-  <div class="field">
-
-    <label>
-      Your Name
-    </label>
-
-    <input id="sname"
-           placeholder="जैसे KRISH">
-
-  </div>
-
-
-  <div class="field">
-
-    <label>
-      Tuition Code
-    </label>
-
-    <input id="scode"
-           maxlength="6"
-           inputmode="numeric"
-           placeholder="6 digit code">
-
-  </div>
-
-
-  <button class="btn primary"
-          onclick="joinTuition()">
-
-    JOIN NOW
-
-  </button>
-
-</section>
-
 
 
 <!-- STUDENT PROFILE -->
+<section id="student" class="hidden">
 
-<section id="student"
-         class="hidden">
+<div class="grid">
 
-  <div class="grid">
+<div class="card">
+<span class="tag">👨‍🎓 STUDENT PROFILE</span>
 
+<h2 id="studentName">Student</h2>
+<p id="studentEmail" class="muted"></p>
 
-    <div class="card">
+<div class="rankbox">
 
-      <span class="tag">
-        STUDENT PROFILE
-      </span>
+<div class="rank">
+<small>LEVEL</small>
+<br>
+<b id="level">1</b>
+<div class="xp"><i id="xpbar"></i></div>
+<small id="xptext">0 / 100 XP</small>
+</div>
 
-      <div class="userbox">
+<div class="rank">
+<small>🔥 XP</small>
+<br>
+<b id="xp">0</b>
+</div>
 
-        <h2 id="studentName">
-          Student
-        </h2>
+</div>
 
-        <div>
-          <small>
-            Email:
-          </small>
+<br>
 
-          <span id="studentEmail">
-            -
-          </span>
-        </div>
+<div class="rank">
+<small>🏫 TUITION</small>
+<br>
+<b id="myTuition">Not Joined</b>
+</div>
 
-      </div>
+<br>
 
+<button class="primary" onclick="startQuiz()">▶ PLAY QUIZ</button>
+<button onclick="show('join')">🏫 Join Tuition</button>
+<button onclick="show('leader')">🏆 Leaderboard</button>
 
-      <p class="tag"
-         id="studentTuition">
-        No Tuition
-      </p>
+</div>
 
+<div class="card">
+<h3>🎖️ Profile</h3>
+<p class="muted">
+Quiz solve करके XP कमाएँ और अपना level बढ़ाएँ।
+</p>
 
-      <div class="rankbox">
+<div class="grid3">
+<div class="stat">🔥<br>Streak</div>
+<div class="stat">🎯<br>Accuracy</div>
+<div class="stat">🏆<br>Rank</div>
+</div>
+</div>
 
-
-        <div class="rankmini">
-
-          <small>
-            LEVEL
-          </small>
-
-          <br>
-
-          <b id="level">
-            1
-          </b>
-
-          <div class="xp">
-
-            <i id="xpbar"></i>
-
-          </div>
-
-          <small id="xptext">
-            0 / 100 XP
-          </small>
-
-        </div>
-
-
-        <div class="rankmini">
-
-          <small>
-            🏅 TUITION RANK
-          </small>
-
-          <br>
-
-          <b id="tuitionRank">
-            -
-          </b>
-
-          <br>
-
-          <small>
-            Live Rank
-          </small>
-
-        </div>
-
-
-      </div>
-
-
-      <div class="rankbox"
-           style="margin-top:12px">
-
-
-        <div class="rankmini">
-
-          <small>
-            🌎 OVERALL RANK
-          </small>
-
-          <br>
-
-          <b id="overallRank">
-            -
-          </b>
-
-          <br>
-
-          <small>
-            Live Rank
-          </small>
-
-        </div>
-
-
-        <div class="rankmini">
-
-          <small>
-            🔥 XP
-          </small>
-
-          <br>
-
-          <b id="studentXP">
-            0
-          </b>
-
-          <br>
-
-          <small>
-            Total XP
-          </small>
-
-        </div>
-
-
-      </div>
-
-
-      <br>
-
-
-      <button class="btn primary"
-              onclick="startQuiz()">
-
-        ▶ PLAY QUIZ
-
-      </button>
-
-
-      <button class="btn"
-              onclick="go('join')">
-
-        🏫 Join / Change Tuition
-
-      </button>
-
-
-      <button class="btn"
-              onclick="go('leader')">
-
-        🏆 Leaderboard
-
-      </button>
-
-    </div>
-
-
-
-    <div class="card">
-
-      <h3>
-        🎖️ Your Badges
-      </h3>
-
-      <div class="grid3">
-
-        <div class="stat">
-          🔥<br>
-          Streak
-        </div>
-
-        <div class="stat">
-          🎯<br>
-          Accuracy
-        </div>
-
-        <div class="stat">
-          👑<br>
-          Topper
-        </div>
-
-      </div>
-
-
-      <h3>
-        Progress
-      </h3>
-
-      <p class="smalltext">
-        Quiz complete करके XP कमाएँ
-        और level बढ़ाएँ।
-      </p>
-
-    </div>
-
-  </div>
-
+</div>
 </section>
-
-
-
-<!-- QUIZ -->
-
-<section id="quiz"
-         class="card hidden">
-
-  <div>
-
-    <span class="tag"
-          id="qnum">
-      QUESTION 1/5
-    </span>
-
-    <span class="timer"
-          id="timer">
-      20s
-    </span>
-
-  </div>
-
-
-  <div class="xp"
-       style="margin:18px 0">
-
-    <i id="qbar"
-       style="width:20%">
-    </i>
-
-  </div>
-
-
-  <div class="question"
-       id="qq">
-  </div>
-
-
-  <div id="opts">
-  </div>
-
-
-  <button class="btn primary"
-          onclick="submitAnswer()">
-
-    SUBMIT ANSWER
-
-  </button>
-
-</section>
-
-
-
-<!-- LEADERBOARD -->
-
-<section id="leader"
-         class="card hidden">
-
-  <h2>
-    🏆 Leaderboard
-  </h2>
-
-  <p class="smalltext">
-    सबसे ज्यादा XP वाले ऊपर।
-  </p>
-
-
-  <button class="btn"
-          onclick="renderBoard()">
-
-    🔄 Refresh
-
-  </button>
-
-  <br>
-  <br>
-
-
-  <table class="table">
-
-    <thead>
-
-      <tr>
-        <th>Rank</th>
-        <th>Student</th>
-        <th>Level</th>
-        <th>XP</th>
-      </tr>
-
-    </thead>
-
-
-    <tbody id="boardBody">
-    </tbody>
-
-  </table>
-
-</section>
-
 
 
 <!-- TEACHER -->
+<section id="teacher" class="hidden">
 
-<section id="teacher"
-         class="card hidden">
+<div class="card">
+<span class="tag">👨‍🏫 TEACHER DASHBOARD</span>
+<h2>Teacher Dashboard</h2>
 
-  <h2>
-    👨‍🏫 Teacher Dashboard
-  </h2>
+<div class="grid">
 
-  <p class="smalltext">
-    Tuition बनाएं और students के लिए
-    MCQ तैयार करें।
-  </p>
+<div>
+<div class="field">
+<label>Tuition Name</label>
+<input id="tuitionName" placeholder="जैसे KRISH Coaching">
+</div>
 
+<div class="field">
+<label>Class</label>
+<select id="teacherClass">
+<option>Class 9</option>
+<option>Class 10</option>
+<option>Class 11</option>
+<option>Class 12</option>
+</select>
+</div>
 
-  <div class="grid">
+<button class="primary" onclick="createTuition()">
+CREATE TUITION CODE
+</button>
+</div>
 
+<div class="card">
+<small>YOUR TUITION CODE</small>
+<div id="room" class="room">------</div>
+<p class="muted">यह code students को दें।</p>
+</div>
 
-    <div>
-
-      <div class="field">
-
-        <label>
-          Tuition Name
-        </label>
-
-        <input id="tuitionName"
-               value="XYZ Coaching">
-
-      </div>
-
-
-      <div class="field">
-
-        <label>
-          Class
-        </label>
-
-        <select id="teacherClass">
-
-          <option>
-            Class 9
-          </option>
-
-          <option>
-            Class 10
-          </option>
-
-          <option>
-            Class 11
-          </option>
-
-          <option>
-            Class 12
-          </option>
-
-        </select>
-
-      </div>
+</div>
+</div>
 
 
-      <button class="btn primary"
-              onclick="createTuition()">
+<div class="card">
+<h3>📝 Add MCQ</h3>
 
-        CREATE TUITION CODE
+<div class="field">
+<label>Question</label>
+<input id="question" placeholder="Question लिखें">
+</div>
 
-      </button>
-
-    </div>
-
-
-    <div class="card"
-         style="margin:0">
-
-      <small>
-        YOUR TUITION CODE
-      </small>
-
-
-      <div class="room"
-           id="room">
-
-        ------
-
-      </div>
-
-
-      <small class="smalltext">
-        Students इसी code से join करेंगे।
-      </small>
-
-    </div>
-
-  </div>
-
-
-  <hr style="border-color:#26304b;margin:22px 0">
-
-
-  <h3>
-    📝 Add MCQ
-  </h3>
-
-
-  <div class="field">
-
-    <label>
-      Question
-    </label>
-
-    <input id="tq"
-           placeholder="Question">
-
-  </div>
-
-
-  <div class="field">
-
-    <label>
-      Options — one per line
-    </label>
-
-    <textarea id="to"
-placeholder="Option A
+<div class="field">
+<label>4 Options — एक-एक line में</label>
+<textarea id="options" placeholder="Option A
 Option B
 Option C
 Option D"></textarea>
+</div>
 
-  </div>
+<div class="field">
+<label>Correct Option</label>
+<select id="answer">
+<option value="0">Option A</option>
+<option value="1">Option B</option>
+<option value="2">Option C</option>
+<option value="3">Option D</option>
+</select>
+</div>
 
+<button onclick="addQuestion()">+ ADD QUESTION</button>
 
-  <div class="field">
+<p>Questions: <b id="qcount">0</b></p>
+<ol id="questionList"></ol>
 
-    <label>
-      Correct option number
-    </label>
-
-    <input id="ta"
-           type="number"
-           min="1"
-           max="4"
-           value="1">
-
-  </div>
-
-
-  <button class="btn"
-          onclick="addTeacherQuestion()">
-
-    + ADD QUESTION
-
-  </button>
+</div>
+</section>
 
 
-  <p>
-    Questions:
-    <b id="tcount">
-      0
-    </b>
-  </p>
+<!-- JOIN -->
+<section id="join" class="card hidden">
 
+<h2>🏫 Join Tuition</h2>
 
-  <ol id="tql">
-  </ol>
+<div class="field">
+<label>Your Name</label>
+<input id="joinName" placeholder="आपका नाम">
+</div>
+
+<div class="field">
+<label>6 Digit Tuition Code</label>
+<input id="joinCode" maxlength="6" inputmode="numeric"
+placeholder="123456">
+</div>
+
+<button class="primary" onclick="joinTuition()">JOIN NOW</button>
 
 </section>
 
 
+<!-- QUIZ -->
+<section id="quiz" class="card hidden">
+
+<span class="tag" id="qnumber">QUESTION</span>
+<span class="timer" id="timer">20s</span>
+
+<div class="xp" style="margin:18px 0">
+<i id="quizbar"></i>
+</div>
+
+<div id="questionText" class="question"></div>
+<div id="optionsBox"></div>
+
+<button class="primary" onclick="submitAnswer()">SUBMIT ANSWER</button>
+
+</section>
+
+
+<!-- LEADERBOARD -->
+<section id="leader" class="card hidden">
+
+<h2>🏆 Leaderboard</h2>
+<button onclick="loadLeaderboard()">🔄 Refresh</button>
+
+<br><br>
+
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Name</th>
+<th>Level</th>
+<th>XP</th>
+</tr>
+</thead>
+<tbody id="leaderBody"></tbody>
+</table>
+
+</section>
+
 </main>
 
+<footer>
+🏆 QUIZ RANK • MADE BY KRISH
+</footer>
 
-<div class="footer">
-
-  🏆 QUIZ RANK • MADE BY KRISH
-
-</div>
-
-
-<div id="toast"
-     class="toast">
-</div>
-
+<div id="toast" class="toast"></div>
 
 </div>
-
 
 
 <!-- FIREBASE -->
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 
 <script>
 
-/* ==========================================
-   FIREBASE CONFIG
-========================================== */
-
-const firebaseConfig = {
-
-  apiKey:
-    "AIzaSyDahkLG-L0p7COYDYRzJ2wV42_cbO6AlqA",
-
-  authDomain:
-    "quizrank-a5c35.firebaseapp.com",
-
-  projectId:
-    "quizrank-a5c35",
-
-  storageBucket:
-    "quizrank-a5c35.firebasestorage.app",
-
-  messagingSenderId:
-    "789080253695",
-
-  appId:
-    "1:789080253695:web:385fa37742a8d7a0d098ca",
-
-  measurementId:
-    "G-2J47FN2WGM"
-
+const firebaseConfig={
+apiKey:"AIzaSyDahkLG-L0p7COYDYRzJ2wV42_cbO6AlqA",
+authDomain:"quizrank-a5c35.firebaseapp.com",
+projectId:"quizrank-a5c35",
+storageBucket:"quizrank-a5c35.firebasestorage.app",
+messagingSenderId:"789080253695",
+appId:"1:789080253695:web:385fa37742a8d7a0d098ca",
+measurementId:"G-2J47FN2WGM"
 };
-
 
 firebase.initializeApp(firebaseConfig);
 
+const auth=firebase.auth();
+const db=firebase.firestore();
 
-const auth =
-  firebase.auth();
+let user=null;
+let profile=null;
+let questions=[];
+let currentQuestion=0;
+let selected=-1;
+let timer=null;
+let timeLeft=20;
 
 
-const db =
-  firebase.firestore();
+/* DEFAULT QUESTIONS */
 
-
-
-/* ==========================================
-   DEFAULT QUESTIONS
-========================================== */
-
-const defaultQuestions = [
-
-  {
-    q:"Gold का chemical symbol क्या है?",
-    o:["Go","Gd","Au","Ag"],
-    a:2
-  },
-
-  {
-    q:"15 × 4 = ?",
-    o:["45","50","60","75"],
-    a:2
-  },
-
-  {
-    q:"बल की SI unit क्या है?",
-    o:["Joule","Newton","Watt","Pascal"],
-    a:1
-  },
-
-  {
-    q:"पानी का chemical formula?",
-    o:["CO₂","O₂","H₂O","H₂"],
-    a:2
-  },
-
-  {
-    q:"sin 90° का मान?",
-    o:["0","1/2","1","√3/2"],
-    a:2
-  }
-
+const defaultQuestions=[
+{
+q:"Gold का chemical symbol क्या है?",
+o:["Go","Gd","Au","Ag"],
+a:2
+},
+{
+q:"15 × 4 = ?",
+o:["45","50","60","75"],
+a:2
+},
+{
+q:"बल की SI unit क्या है?",
+o:["Joule","Newton","Watt","Pascal"],
+a:1
+},
+{
+q:"पानी का chemical formula क्या है?",
+o:["CO₂","O₂","H₂O","H₂"],
+a:2
+},
+{
+q:"sin 90° का मान?",
+o:["0","1/2","1","√3/2"],
+a:2
+}
 ];
 
 
-let quizQuestions =
-  [...defaultQuestions];
+/* NAVIGATION */
+
+function show(id){
+
+document.querySelectorAll("main>section")
+.forEach(x=>x.classList.add("hidden"));
+
+document.getElementById(id).classList.remove("hidden");
+
+if(id==="leader") loadLeaderboard();
+if(id==="student") updateStudent();
+}
 
 
-let qi = 0;
+/* TOAST */
 
-let selectedAnswer = -1;
+function toast(msg){
 
-let timer = null;
+const x=document.getElementById("toast");
 
-let timeLeft = 20;
+x.textContent=msg;
+x.style.display="block";
 
-let teacherQuestions = [];
-
-let currentUser = null;
-
-let currentProfile = null;
-
-
-
-/* ==========================================
-   NAVIGATION
-========================================== */
-
-function go(id){
-
-  document
-    .querySelectorAll("main>section")
-    .forEach(x =>
-      x.classList.add("hidden")
-    );
-
-
-  const section =
-    document.getElementById(id);
-
-
-  if(!section)
-    return;
-
-
-  section.classList.remove("hidden");
-
-
-  if(id === "leader"){
-
-    renderBoard();
-
-  }
-
-
-  if(id === "student"){
-
-    updateStudentUI();
-
-  }
+setTimeout(()=>{
+x.style.display="none";
+},3000);
 
 }
 
 
-
-/* ==========================================
-   TOAST
-========================================== */
-
-function toast(message){
-
-  const el =
-    document.getElementById("toast");
-
-
-  el.textContent =
-    message;
-
-
-  el.style.display =
-    "block";
-
-
-  setTimeout(()=>{
-
-    el.style.display =
-      "none";
-
-  },3000);
-
-}
-
-
-
-/* ==========================================
-   SIGNUP
-========================================== */
+/* SIGNUP */
 
 async function signup(){
 
-  const name =
-    document
-      .getElementById("authName")
-      .value
-      .trim();
+const name=document.getElementById("name").value.trim();
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const role=document.getElementById("role").value;
 
+if(!name||!email||!password){
+toast("सभी details भरें");
+return;
+}
 
-  const email =
-    document
-      .getElementById("authEmail")
-      .value
-      .trim();
+if(password.length<6){
+toast("Password कम से कम 6 characters का रखें");
+return;
+}
 
+try{
 
-  const password =
-    document
-      .getElementById("authPassword")
-      .value;
+const result=
+await auth.createUserWithEmailAndPassword(email,password);
 
+const u=result.user;
 
-  const role =
-    document
-      .getElementById("authRole")
-      .value;
+await u.updateProfile({displayName:name});
 
+await db.collection("users").doc(u.uid).set({
+uid:u.uid,
+name:name,
+email:email,
+role:role,
+xp:0,
+level:1,
+tuitionCode:"",
+tuitionName:"",
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
 
-  if(!name){
+toast("Account बन गया 🎉");
 
-    toast("अपना नाम डालें");
+}catch(e){
 
-    return;
-  }
+console.error(e);
+toast(e.message);
 
-
-  if(!email || !password){
-
-    toast("Email और password डालें");
-
-    return;
-  }
-
-
-  if(password.length < 6){
-
-    toast(
-      "Password कम से कम 6 characters का होना चाहिए"
-    );
-
-    return;
-  }
-
-
-  try{
-
-    const result =
-      await auth
-        .createUserWithEmailAndPassword(
-          email,
-          password
-        );
-
-
-    const user =
-      result.user;
-
-
-    await user.updateProfile({
-
-      displayName:name
-
-    });
-
-
-    const profile = {
-
-      uid:user.uid,
-
-      name:name,
-
-      email:email,
-
-      role:role,
-
-      xp:0,
-
-      level:1,
-
-      tuitionCode:"",
-
-      tuitionName:"",
-
-      createdAt:
-        firebase.firestore.FieldValue
-          .serverTimestamp()
-
-    };
-
-
-    await db
-      .collection("users")
-      .doc(user.uid)
-      .set(profile);
-
-
-    currentProfile =
-      profile;
-
-
-    toast(
-      "Account बन गया 🎉"
-    );
-
-
-    updateNavigation();
-
-
-    go(
-      role === "teacher"
-        ? "teacher"
-        : "student"
-    );
-
-
-  }catch(error){
-
-    console.error(error);
-
-    toast(
-      firebaseError(error)
-    );
-
-  }
+}
 
 }
 
 
-
-/* ==========================================
-   LOGIN
-========================================== */
+/* LOGIN */
 
 async function login(){
 
-  const email =
-    document
-      .getElementById("authEmail")
-      .value
-      .trim();
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const selectedRole=document.getElementById("role").value;
 
-
-  const password =
-    document
-      .getElementById("authPassword")
-      .value;
-
-
-  if(!email || !password){
-
-    toast(
-      "Email और password डालें"
-    );
-
-    return;
-  }
-
-
-  try{
-
-    await auth
-      .signInWithEmailAndPassword(
-        email,
-        password
-      );
-
-
-    toast(
-      "Login successful ✅"
-    );
-
-
-  }catch(error){
-
-    console.error(error);
-
-    toast(
-      firebaseError(error)
-    );
-
-  }
-
+if(!email||!password){
+toast("Email और password डालें");
+return;
 }
 
+try{
 
+await auth.signInWithEmailAndPassword(email,password);
 
-/* ==========================================
-   FIREBASE ERROR
-========================================== */
+const snap=
+await db.collection("users").doc(auth.currentUser.uid).get();
 
-function firebaseError(error){
-
-  const code =
-    error.code || "";
-
-
-  if(code ===
-     "auth/email-already-in-use"){
-
-    return "यह email पहले से registered है। Login करें।";
-
-  }
-
-
-  if(code ===
-     "auth/invalid-email"){
-
-    return "Email सही नहीं है।";
-
-  }
-
-
-  if(code ===
-     "auth/weak-password"){
-
-    return "Password कम से कम 6 characters का रखें।";
-
-  }
-
-
-  if(code ===
-     "auth/invalid-credential"){
-
-    return "Email या password गलत है।";
-
-  }
-
-
-  return error.message ||
-         "कुछ गलत हो गया।";
-
+if(!snap.exists){
+toast("Profile नहीं मिली");
+return;
 }
 
+const data=snap.data();
 
+if(data.role!==selectedRole){
 
-/* ==========================================
-   LOGOUT
-========================================== */
+await auth.signOut();
 
-async function logout(){
-
-  try{
-
-    await auth.signOut();
-
-
-    currentUser = null;
-
-    currentProfile = null;
-
-
-    updateNavigation();
-
-
-    toast(
-      "Logout हो गया"
-    );
-
-
-    go("home");
-
-
-  }catch(error){
-
-    toast(
-      error.message
-    );
-
-  }
-
-}
-
-
-
-/* ==========================================
-   AUTH STATE
-========================================== */
-
-auth.onAuthStateChanged(
-  async user => {
-
-    currentUser =
-      user;
-
-
-    if(user){
-
-      await loadUserProfile();
-
-      updateNavigation();
-
-      if(currentProfile){
-
-        if(
-          currentProfile.role ===
-          "teacher"
-        ){
-
-          go("teacher");
-
-        }else{
-
-          go("student");
-
-        }
-
-      }
-
-    }else{
-
-      currentProfile =
-        null;
-
-      updateNavigation();
-
-    }
-
-  }
+toast(
+"यह account "+data.role+
+" है। सही Account Type select करें।"
 );
 
+return;
+}
 
+toast("Login successful ✅");
 
-/* ==========================================
-   LOAD USER PROFILE
-========================================== */
+}catch(e){
 
-async function loadUserProfile(){
+console.error(e);
+toast(e.message);
 
-  if(!currentUser)
-    return;
-
-
-  try{
-
-    const userRef =
-      db
-        .collection("users")
-        .doc(currentUser.uid);
-
-
-    const snap =
-      await userRef.get();
-
-
-    if(snap.exists){
-
-      currentProfile =
-        snap.data();
-
-
-    }else{
-
-      /*
-        IMPORTANT:
-        अगर Firebase Auth में user है
-        लेकिन Firestore profile नहीं है,
-        तो profile automatically create होगी।
-      */
-
-      currentProfile = {
-
-        uid:
-          currentUser.uid,
-
-        name:
-          currentUser.displayName ||
-          "Student",
-
-        email:
-          currentUser.email ||
-          "",
-
-        role:
-          "student",
-
-        xp:0,
-
-        level:1,
-
-        tuitionCode:"",
-
-        tuitionName:"",
-
-        createdAt:
-          firebase.firestore.FieldValue
-            .serverTimestamp()
-
-      };
-
-
-      await userRef.set(
-        currentProfile
-      );
-
-    }
-
-
-    updateStudentUI();
-
-
-  }catch(error){
-
-    console.error(error);
-
-    toast(
-      "Profile load नहीं हो सकी: " +
-      error.message
-    );
-
-  }
+}
 
 }
 
 
+/* GOOGLE LOGIN */
 
-/* ==========================================
-   NAVIGATION BUTTONS
-========================================== */
+async function googleLogin(){
 
-function updateNavigation(){
+const selectedRole=document.getElementById("role").value;
 
-  const loginNav =
-    document.getElementById(
-      "loginNav"
-    );
+try{
 
+const provider=new firebase.auth.GoogleAuthProvider();
 
-  const logoutNav =
-    document.getElementById(
-      "logoutNav"
-    );
+const result=await auth.signInWithPopup(provider);
 
+const u=result.user;
 
-  const profileNav =
-    document.getElementById(
-      "profileNav"
-    );
+const ref=db.collection("users").doc(u.uid);
+const snap=await ref.get();
 
+if(!snap.exists){
 
-  const teacherNav =
-    document.getElementById(
-      "teacherNav"
-    );
+await ref.set({
+uid:u.uid,
+name:u.displayName||"Google User",
+email:u.email||"",
+role:selectedRole,
+xp:0,
+level:1,
+tuitionCode:"",
+tuitionName:"",
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
 
+}else{
 
-  if(currentUser){
+const data=snap.data();
 
-    loginNav
-      .classList
-      .add("hidden");
+if(data.role!==selectedRole){
 
+await auth.signOut();
 
-    logoutNav
-      .classList
-      .remove("hidden");
+toast(
+"यह Google account "+data.role+
+" के रूप में बना है।"
+);
 
+return;
+}
 
-    profileNav
-      .classList
-      .remove("hidden");
+}
 
+toast("Google Login successful ✅");
 
-    if(
-      currentProfile &&
-      currentProfile.role ===
-      "teacher"
-    ){
+}catch(e){
 
-      teacherNav
-        .classList
-        .remove("hidden");
+console.error(e);
+toast(e.message);
 
-    }else{
-
-      teacherNav
-        .classList
-        .add("hidden");
-
-    }
-
-  }else{
-
-    loginNav
-      .classList
-      .remove("hidden");
-
-
-    logoutNav
-      .classList
-      .add("hidden");
-
-
-    profileNav
-      .classList
-      .add("hidden");
-
-
-    teacherNav
-      .classList
-      .add("hidden");
-
-  }
+}
 
 }
 
 
+/* AUTH STATE */
 
-/* ==========================================
-   STUDENT UI
-========================================== */
+auth.onAuthStateChanged(async u=>{
 
-function updateStudentUI(){
+user=u;
 
-  if(!currentProfile)
-    return;
+if(!u){
 
+document.getElementById("loginBtn")
+.classList.remove("hidden");
 
-  document
-    .getElementById("studentName")
-    .textContent =
-      currentProfile.name ||
-      "Student";
+document.getElementById("logoutBtn")
+.classList.add("hidden");
 
+return;
 
-  document
-    .getElementById("studentEmail")
-    .textContent =
-      currentProfile.email ||
-      currentUser?.email ||
-      "-";
+}
 
+document.getElementById("loginBtn")
+.classList.add("hidden");
 
-  document
-    .getElementById("studentXP")
-    .textContent =
-      currentProfile.xp || 0;
+document.getElementById("logoutBtn")
+.classList.remove("hidden");
+
+await loadProfile();
+
+});
 
 
-  document
-    .getElementById("level")
-    .textContent =
-      currentProfile.level || 1;
+/* LOAD PROFILE */
 
+async function loadProfile(){
 
-  const xp =
-    Number(
-      currentProfile.xp || 0
-    );
+if(!user)return;
 
+try{
 
-  const level =
-    Number(
-      currentProfile.level || 1
-    );
+const snap=
+await db.collection("users").doc(user.uid).get();
 
+if(!snap.exists){
+toast("Profile नहीं मिली");
+return;
+}
 
-  const levelStart =
-    (level - 1) * 100;
+profile=snap.data();
 
+if(profile.role==="teacher"){
 
-  const levelXP =
-    Math.max(
-      0,
-      xp - levelStart
-    );
+show("teacher");
 
+}else{
 
-  const percent =
-    Math.max(
-      0,
-      Math.min(
-        100,
-        levelXP
-      )
-    );
+show("student");
 
+}
 
-  document
-    .getElementById("xpbar")
-    .style.width =
-      percent + "%";
+}catch(e){
 
+console.error(e);
+toast("Profile load नहीं हुई");
 
-  document
-    .getElementById("xptext")
-    .textContent =
-      levelXP +
-      " / 100 XP";
-
-
-  document
-    .getElementById("studentTuition")
-    .textContent =
-      currentProfile.tuitionName ||
-      "No Tuition";
-
-
-  updateRanks();
+}
 
 }
 
 
+/* STUDENT UI */
 
-/* ==========================================
-   JOIN TUITION
-========================================== */
+function updateStudent(){
 
-async function joinTuition(){
+if(!profile||profile.role!=="student")return;
 
-  if(!currentUser){
+document.getElementById("studentName")
+.textContent=profile.name||"Student";
 
-    toast(
-      "पहले Login करें"
-    );
+document.getElementById("studentEmail")
+.textContent=profile.email||"";
 
-    go("auth");
+document.getElementById("xp")
+.textContent=profile.xp||0;
 
-    return;
-  }
+document.getElementById("level")
+.textContent=profile.level||1;
 
+document.getElementById("myTuition")
+.textContent=
+profile.tuitionName||"Not Joined";
 
-  if(
-    currentProfile &&
-    currentProfile.role ===
-    "teacher"
-  ){
+const xp=Number(profile.xp||0);
+const level=Number(profile.level||1);
 
-    toast(
-      "Teacher account से tuition join नहीं कर सकते।"
-    );
+const levelStart=(level-1)*100;
+const current=xp-levelStart;
 
-    return;
-  }
+document.getElementById("xpbar")
+.style.width=Math.max(0,Math.min(100,current))+"%";
 
-
-  const name =
-    document
-      .getElementById("sname")
-      .value
-      .trim();
-
-
-  const code =
-    document
-      .getElementById("scode")
-      .value
-      .trim();
-
-
-  if(!name){
-
-    toast(
-      "अपना नाम डालें"
-    );
-
-    return;
-  }
-
-
-  if(!/^\d{6}$/.test(code)){
-
-    toast(
-      "6 digit Tuition Code डालें"
-    );
-
-    return;
-  }
-
-
-  try{
-
-    const snap =
-      await db
-        .collection("tuitions")
-        .doc(code)
-        .get();
-
-
-    if(!snap.exists){
-
-      toast(
-        "Tuition Code गलत है"
-      );
-
-      return;
-    }
-
-
-    const tuition =
-      snap.data();
-
-
-    await db
-      .collection("users")
-      .doc(currentUser.uid)
-      .update({
-
-        name:name,
-
-        tuitionCode:code,
-
-        tuitionName:
-          tuition.name
-
-      });
-
-
-    currentProfile.name =
-      name;
-
-
-    currentProfile.tuitionCode =
-      code;
-
-
-    currentProfile.tuitionName =
-      tuition.name;
-
-
-    document
-      .getElementById("sname")
-      .value =
-      "";
-
-
-    document
-      .getElementById("scode")
-      .value =
-      "";
-
-
-    toast(
-      "Tuition join हो गई 🎉"
-    );
-
-
-    updateStudentUI();
-
-
-    go("student");
-
-
-  }catch(error){
-
-    console.error(error);
-
-    toast(
-      "Tuition join नहीं हो सकी: " +
-      error.message
-    );
-
-  }
+document.getElementById("xptext")
+.textContent=current+" / 100 XP";
 
 }
 
 
-
-/* ==========================================
-   GENERATE TUITION CODE
-========================================== */
+/* GENERATE TUITION CODE */
 
 function generateCode(){
 
-  return Math.floor(
-    100000 +
-    Math.random() *
-    900000
-  ).toString();
+return Math.floor(100000+Math.random()*900000)
+.toString();
 
 }
 
 
-
-/* ==========================================
-   CREATE TUITION
-========================================== */
+/* CREATE TUITION */
 
 async function createTuition(){
 
-  if(!currentUser){
+if(!user||!profile){
+toast("पहले Teacher Login करें");
+return;
+}
 
-    toast(
-      "पहले Teacher account से login करें"
-    );
+if(profile.role!=="teacher"){
+toast("Teacher account जरूरी है");
+return;
+}
 
-    go("auth");
+const name=
+document.getElementById("tuitionName")
+.value.trim();
 
-    return;
-  }
+const className=
+document.getElementById("teacherClass").value;
 
+if(!name){
+toast("Tuition name डालें");
+return;
+}
 
-  if(
-    !currentProfile ||
-    currentProfile.role !==
-    "teacher"
-  ){
+try{
 
-    toast(
-      "Teacher account जरूरी है"
-    );
+let code=generateCode();
 
-    return;
-  }
+let check=
+await db.collection("tuitions").doc(code).get();
 
+while(check.exists){
 
-  const name =
-    document
-      .getElementById("tuitionName")
-      .value
-      .trim();
+code=generateCode();
 
+check=
+await db.collection("tuitions").doc(code).get();
 
-  const className =
-    document
-      .getElementById("teacherClass")
-      .value;
+}
 
+await db.collection("tuitions").doc(code).set({
 
-  if(!name){
+code:code,
+name:name,
+className:className,
+teacherId:user.uid,
+createdAt:
+firebase.firestore.FieldValue.serverTimestamp()
 
-    toast(
-      "Tuition name डालें"
-    );
+});
 
-    return;
-  }
+await db.collection("users").doc(user.uid).update({
 
+tuitionCode:code,
+tuitionName:name
 
-  try{
+});
 
-    let code =
-      generateCode();
+profile.tuitionCode=code;
+profile.tuitionName=name;
 
+document.getElementById("room")
+.textContent=code;
 
-    let exists = true;
+toast("Tuition Code बन गया 🎉");
 
+}catch(e){
 
-    let attempts = 0;
+console.error(e);
+toast(e.message);
 
-
-    while(
-      exists &&
-      attempts < 20
-    ){
-
-      const check =
-        await db
-          .collection("tuitions")
-          .doc(code)
-          .get();
-
-
-      exists =
-        check.exists;
-
-
-      if(exists){
-
-        code =
-          generateCode();
-
-      }
-
-
-      attempts++;
-
-    }
-
-
-    if(exists){
-
-      toast(
-        "Code generate नहीं हो सका। फिर try करें।"
-      );
-
-      return;
-    }
-
-
-    await db
-      .collection("tuitions")
-      .doc(code)
-      .set({
-
-        code:code,
-
-        name:name,
-
-        className:className,
-
-        teacherId:
-          currentUser.uid,
-
-        teacherName:
-          currentProfile.name,
-
-        createdAt:
-          firebase.firestore.FieldValue
-            .serverTimestamp()
-
-      });
-
-
-    await db
-      .collection("users")
-      .doc(currentUser.uid)
-      .update({
-
-        tuitionCode:code,
-
-        tuitionName:name
-
-      });
-
-
-    currentProfile.tuitionCode =
-      code;
-
-
-    currentProfile.tuitionName =
-      name;
-
-
-    document
-      .getElementById("room")
-      .textContent =
-      code;
-
-
-    toast(
-      "Tuition Code बन गया 🎉"
-    );
-
-
-  }catch(error){
-
-    console.error(error);
-
-    toast(
-      "Tuition create नहीं हुई: " +
-      error.message
-    );
-
-  }
+}
 
 }
 
 
+/* JOIN TUITION */
 
-/* ==========================================
-   ADD TEACHER QUESTION
-========================================== */
+async function joinTuition(){
 
-async function addTeacherQuestion(){
+if(!user){
+toast("पहले Login करें");
+show("auth");
+return;
+}
 
-  if(!currentUser){
+if(profile.role!=="student"){
+toast("Student account से Join करें");
+return;
+}
 
-    toast(
-      "पहले login करें"
-    );
+const name=
+document.getElementById("joinName").value.trim();
 
-    return;
-  }
+const code=
+document.getElementById("joinCode").value.trim();
 
+if(!name){
+toast("अपना नाम डालें");
+return;
+}
 
-  if(
-    !currentProfile ||
-    currentProfile.role !==
-    "teacher"
-  ){
+if(!/^\d{6}$/.test(code)){
+toast("6 digit Tuition Code डालें");
+return;
+}
 
-    toast(
-      "केवल Teacher question add कर सकता है"
-    );
+try{
 
-    return;
-  }
+const snap=
+await db.collection("tuitions").doc(code).get();
 
+if(!snap.exists){
+toast("Tuition Code गलत है");
+return;
+}
 
-  const q =
-    document
-      .getElementById("tq")
-      .value
-      .trim();
+const tuition=snap.data();
 
+await db.collection("users").doc(user.uid).update({
 
-  const options =
-    document
-      .getElementById("to")
-      .value
-      .split("\n")
-      .map(x => x.trim())
-      .filter(Boolean);
+name:name,
+tuitionCode:code,
+tuitionName:tuition.name
 
+});
 
-  const answer =
-    Number(
-      document
-        .getElementById("ta")
-        .value
-    );
+profile.name=name;
+profile.tuitionCode=code;
+profile.tuitionName=tuition.name;
 
+toast("Tuition Join हो गई 🎉");
 
-  if(!q){
+show("student");
 
-    toast(
-      "Question डालें"
-    );
+}catch(e){
 
-    return;
-  }
+console.error(e);
+toast(e.message);
 
-
-  if(options.length !== 4){
-
-    toast(
-      "Exactly 4 options डालें"
-    );
-
-    return;
-  }
-
-
-  if(
-    answer < 1 ||
-    answer > 4
-  ){
-
-    toast(
-      "Correct option 1 से 4 होना चाहिए"
-    );
-
-    return;
-  }
-
-
-  const code =
-    currentProfile.tuitionCode;
-
-
-  if(!code){
-
-    toast(
-      "पहले Tuition create करें"
-    );
-
-    return;
-  }
-
-
-  try{
-
-    await db
-      .collection("tuitions")
-      .doc(code)
-      .collection("questions")
-      .add({
-
-        question:q,
-
-        options:options,
-
-        answer:
-          answer - 1,
-
-        teacherId:
-          currentUser.uid,
-
-        createdAt:
-          firebase.firestore.FieldValue
-            .serverTimestamp()
-
-      });
-
-
-    teacherQuestions.push({
-
-      q:q,
-
-      o:options,
-
-      a:answer
-
-    });
-
-
-    document
-      .getElementById("tcount")
-      .textContent =
-      teacherQuestions.length;
-
-
-    document
-      .getElementById("tql")
-      .innerHTML =
-      teacherQuestions
-        .map(x =>
-          `<li>${escapeHTML(x.q)}</li>`
-        )
-        .join("");
-
-
-    document
-      .getElementById("tq")
-      .value = "";
-
-
-    document
-      .getElementById("to")
-      .value = "";
-
-
-    document
-      .getElementById("ta")
-      .value = "1";
-
-
-    toast(
-      "Question save हो गया ✅"
-    );
-
-
-  }catch(error){
-
-    console.error(error);
-
-    toast(
-      "Question save नहीं हुआ: " +
-      error.message
-    );
-
-  }
+}
 
 }
 
 
+/* ADD QUESTION */
 
-/* ==========================================
-   START QUIZ
-========================================== */
+async function addQuestion(){
+
+if(!user||!profile||profile.role!=="teacher"){
+toast("Teacher Login जरूरी है");
+return;
+}
+
+const code=profile.tuitionCode;
+
+if(!code){
+toast("पहले Tuition Code बनाएं");
+return;
+}
+
+const q=
+document.getElementById("question").value.trim();
+
+const options=
+document.getElementById("options")
+.value.split("\n")
+.map(x=>x.trim())
+.filter(Boolean);
+
+const answer=
+Number(document.getElementById("answer").value);
+
+if(!q){
+toast("Question लिखें");
+return;
+}
+
+if(options.length!==4){
+toast("Exactly 4 options डालें");
+return;
+}
+
+try{
+
+await db.collection("tuitions")
+.doc(code)
+.collection("questions")
+.add({
+
+question:q,
+options:options,
+answer:answer,
+teacherId:user.uid,
+createdAt:
+firebase.firestore.FieldValue.serverTimestamp()
+
+});
+
+document.getElementById("question").value="";
+document.getElementById("options").value="";
+document.getElementById("answer").value="0";
+
+const count=
+Number(document.getElementById("qcount").textContent)+1;
+
+document.getElementById("qcount").textContent=count;
+
+const li=document.createElement("li");
+li.textContent=q;
+
+document.getElementById("questionList").appendChild(li);
+
+toast("MCQ save हो गया ✅");
+
+}catch(e){
+
+console.error(e);
+toast(e.message);
+
+}
+
+}
+
+
+/* START QUIZ */
 
 async function startQuiz(){
 
-  if(!currentUser){
+if(!user||!profile){
+show("auth");
+return;
+}
 
-    toast(
-      "पहले Login करें"
-    );
+try{
 
-    go("auth");
+questions=[];
 
-    return;
-  }
+if(profile.tuitionCode){
 
+const snap=
+await db.collection("tuitions")
+.doc(profile.tuitionCode)
+.collection("questions")
+.limit(20)
+.get();
 
-  if(
-    currentProfile &&
-    currentProfile.role ===
-    "teacher"
-  ){
+snap.forEach(doc=>{
 
-    toast(
-      "Teacher account से quiz खेलने के लिए Student account use करें।"
-    );
+const d=doc.data();
 
-    return;
-  }
+questions.push({
+q:d.question,
+o:d.options,
+a:d.answer
+});
 
+});
 
-  try{
+}
 
-    if(
-      currentProfile &&
-      currentProfile.tuitionCode
-    ){
+if(questions.length===0){
+questions=[...defaultQuestions];
+}
 
-      const snap =
-        await db
-          .collection("tuitions")
-          .doc(
-            currentProfile.tuitionCode
-          )
-          .collection("questions")
-          .limit(20)
-          .get();
+currentQuestion=0;
+show("quiz");
+loadQuestion();
 
+}catch(e){
 
-      if(!snap.empty){
+console.error(e);
 
-        quizQuestions =
-          snap.docs.map(
-            doc => {
+questions=[...defaultQuestions];
 
-              const d =
-                doc.data();
+currentQuestion=0;
+show("quiz");
+loadQuestion();
 
-
-              return {
-
-                q:d.question,
-
-                o:d.options,
-
-                a:d.answer
-
-              };
-
-            }
-          );
-
-
-      }else{
-
-        quizQuestions =
-          [...defaultQuestions];
-
-      }
-
-    }else{
-
-      quizQuestions =
-        [...defaultQuestions];
-
-    }
-
-
-    qi = 0;
-
-
-    go("quiz");
-
-
-    loadQuestion();
-
-
-  }catch(error){
-
-    console.error(error);
-
-
-    quizQuestions =
-      [...defaultQuestions];
-
-
-    qi = 0;
-
-
-    go("quiz");
-
-
-    loadQuestion();
-
-  }
+}
 
 }
 
 
-
-/* ==========================================
-   LOAD QUESTION
-========================================== */
+/* LOAD QUESTION */
 
 function loadQuestion(){
 
-  selectedAnswer =
-    -1;
+clearInterval(timer);
 
+selected=-1;
+timeLeft=20;
 
-  timeLeft =
-    20;
+const q=questions[currentQuestion];
 
+document.getElementById("qnumber")
+.textContent=
+"QUESTION "+
+(currentQuestion+1)+"/"+questions.length;
 
-  clearInterval(timer);
+document.getElementById("quizbar")
+.style.width=
+((currentQuestion+1)/questions.length*100)+"%";
 
+document.getElementById("questionText")
+.textContent=q.q;
 
-  const q =
-    quizQuestions[qi];
+const box=document.getElementById("optionsBox");
 
+box.innerHTML="";
 
-  if(!q){
+q.o.forEach((option,index)=>{
 
-    go("student");
+const b=document.createElement("button");
 
-    return;
-  }
+b.className="option";
 
+b.textContent=
+String.fromCharCode(65+index)+". "+option;
 
-  document
-    .getElementById("qnum")
-    .textContent =
-      `QUESTION ${
-        qi + 1
-      }/${quizQuestions.length}`;
+b.onclick=()=>{
 
+selected=index;
 
-  document
-    .getElementById("qbar")
-    .style.width =
-      (
-        (qi + 1) /
-        quizQuestions.length *
-        100
-      ) + "%";
+document.querySelectorAll(".option")
+.forEach(x=>x.classList.remove("selected"));
 
+b.classList.add("selected");
 
-  document
-    .getElementById("qq")
-    .textContent =
-      q.q;
+};
 
+box.appendChild(b);
 
-  document
-    .getElementById("opts")
-    .innerHTML =
-      q.o.map(
-        (x,i) =>
+});
 
-          `<button
-            class="option"
-            onclick="pickAnswer(${i},this)">
-            ${String.fromCharCode(65+i)}.
-            ${escapeHTML(x)}
-          </button>`
-      ).join("");
+document.getElementById("timer").textContent="20s";
 
+timer=setInterval(()=>{
 
-  document
-    .getElementById("timer")
-    .textContent =
-      timeLeft + "s";
+timeLeft--;
 
+document.getElementById("timer")
+.textContent=timeLeft+"s";
 
-  timer =
-    setInterval(()=>{
+if(timeLeft<=0){
+submitAnswer();
+}
 
-      timeLeft--;
-
-
-      document
-        .getElementById("timer")
-        .textContent =
-          timeLeft + "s";
-
-
-      if(timeLeft <= 0){
-
-        submitAnswer();
-
-      }
-
-    },1000);
+},1000);
 
 }
 
 
-
-/* ==========================================
-   PICK ANSWER
-========================================== */
-
-function pickAnswer(
-  index,
-  button
-){
-
-  selectedAnswer =
-    index;
-
-
-  document
-    .querySelectorAll(".option")
-    .forEach(x =>
-      x.classList
-        .remove("selected")
-    );
-
-
-  button
-    .classList
-    .add("selected");
-
-}
-
-
-
-/* ==========================================
-   SUBMIT ANSWER
-========================================== */
+/* SUBMIT */
 
 async function submitAnswer(){
 
-  clearInterval(timer);
+clearInterval(timer);
 
+const q=questions[currentQuestion];
 
-  const q =
-    quizQuestions[qi];
+if(selected===q.a){
 
+await addXP(20);
 
-  if(!q)
-    return;
+toast("Correct! +20 XP ⚡");
 
+}else{
 
-  const correct =
-    selectedAnswer ===
-    q.a;
+toast("Wrong Answer ❌");
 
+}
 
-  if(correct){
+setTimeout(()=>{
 
-    await addXP(20);
+currentQuestion++;
 
+if(currentQuestion>=questions.length){
 
-    toast(
-      "Correct! +20 XP ⚡"
-    );
+toast("Quiz Complete 🎉");
+show("student");
 
+}else{
 
-  }else{
+loadQuestion();
 
-    toast(
-      "Wrong answer ❌"
-    );
+}
 
-  }
-
-
-  setTimeout(()=>{
-
-    qi++;
-
-
-    if(
-      qi >=
-      quizQuestions.length
-    ){
-
-      toast(
-        "Quiz complete 🎉"
-      );
-
-
-      go("student");
-
-
-    }else{
-
-      loadQuestion();
-
-    }
-
-  },700);
+},700);
 
 }
 
 
-
-/* ==========================================
-   ADD XP
-========================================== */
+/* ADD XP */
 
 async function addXP(amount){
 
-  if(
-    !currentUser ||
-    !currentProfile
-  )
-    return;
+if(!user||!profile)return;
 
+const xp=
+Number(profile.xp||0)+amount;
 
-  let xp =
-    Number(
-      currentProfile.xp || 0
-    ) + amount;
+const level=
+Math.floor(xp/100)+1;
 
+await db.collection("users")
+.doc(user.uid)
+.update({
 
-  let level =
-    Math.floor(
-      xp / 100
-    ) + 1;
+xp:xp,
+level:level
 
+});
 
-  await db
-    .collection("users")
-    .doc(currentUser.uid)
-    .update({
-
-      xp:xp,
-
-      level:level
-
-    });
-
-
-  currentProfile.xp =
-    xp;
-
-
-  currentProfile.level =
-    level;
-
-
-  updateStudentUI();
+profile.xp=xp;
+profile.level=level;
 
 }
 
 
+/* LEADERBOARD */
 
-/* ==========================================
-   LEADERBOARD
-========================================== */
+async function loadLeaderboard(){
 
-async function renderBoard(){
+const body=
+document.getElementById("leaderBody");
 
-  const body =
-    document
-      .getElementById(
-        "boardBody"
-      );
+body.innerHTML=
+"<tr><td colspan='4'>Loading...</td></tr>";
 
+try{
 
-  body.innerHTML =
-    `<tr>
-      <td colspan="4">
-        Loading...
-      </td>
-    </tr>`;
+const snap=
+await db.collection("users")
+.orderBy("xp","desc")
+.limit(100)
+.get();
 
+let rank=0;
 
-  try{
+body.innerHTML="";
 
-    const snap =
-      await db
-        .collection("users")
-        .where(
-          "role",
-          "==",
-          "student"
-        )
-        .orderBy(
-          "xp",
-          "desc"
-        )
-        .limit(100)
-        .get();
+snap.forEach(doc=>{
 
+const d=doc.data();
 
-    if(snap.empty){
+if(d.role!=="student")return;
 
-      body.innerHTML =
-        `<tr>
-          <td colspan="4">
-            अभी कोई student नहीं है।
-          </td>
-        </tr>`;
+rank++;
 
-      return;
-    }
+const tr=document.createElement("tr");
 
+const medal=
+rank===1?"🥇":
+rank===2?"🥈":
+rank===3?"🥉":rank;
 
-    let rank = 0;
+tr.innerHTML=
+"<td>"+medal+"</td>"+
+"<td>"+safe(d.name||"Student")+"</td>"+
+"<td>"+(d.level||1)+"</td>"+
+"<td>"+(d.xp||0)+"</td>";
 
+body.appendChild(tr);
 
-    body.innerHTML =
-      snap.docs
-        .map(doc => {
+});
 
-          rank++;
+if(rank===0){
 
+body.innerHTML=
+"<tr><td colspan='4'>अभी कोई student नहीं है।</td></tr>";
 
-          const d =
-            doc.data();
+}
 
+}catch(e){
 
-          const medal =
-            rank === 1
-              ? "🥇"
-              : rank === 2
-              ? "🥈"
-              : rank === 3
-              ? "🥉"
-              : rank;
+console.error(e);
 
+body.innerHTML=
+"<tr><td colspan='4'>Leaderboard load नहीं हुआ।</td></tr>";
 
-          return `
-            <tr>
-              <td>${medal}</td>
-              <td>
-                ${escapeHTML(
-                  d.name ||
-                  "Student"
-                )}
-              </td>
-              <td>
-                ${d.level || 1}
-              </td>
-              <td>
-                ${d.xp || 0}
-              </td>
-            </tr>
-          `;
-
-        })
-        .join("");
-
-
-  }catch(error){
-
-    console.error(error);
-
-
-    body.innerHTML =
-      `<tr>
-        <td colspan="4">
-          Leaderboard load नहीं हुआ।
-        </td>
-      </tr>`;
-
-  }
+}
 
 }
 
 
+/* LOGOUT */
 
-/* ==========================================
-   RANKS
-========================================== */
+async function logout(){
 
-async function updateRanks(){
+await auth.signOut();
 
-  if(
-    !currentUser ||
-    !currentProfile
-  )
-    return;
+profile=null;
+user=null;
 
+toast("Logout हो गया");
 
-  try{
-
-    const overallSnap =
-      await db
-        .collection("users")
-        .where(
-          "role",
-          "==",
-          "student"
-        )
-        .orderBy(
-          "xp",
-          "desc"
-        )
-        .get();
-
-
-    let overallRank = "-";
-
-
-    overallSnap.docs
-      .forEach(
-        (doc,index)=>{
-
-          if(
-            doc.id ===
-            currentUser.uid
-          ){
-
-            overallRank =
-              index + 1;
-
-          }
-
-        }
-      );
-
-
-    document
-      .getElementById(
-        "overallRank"
-      )
-      .textContent =
-        overallRank;
-
-
-    if(
-      currentProfile.tuitionCode
-    ){
-
-      const tuitionSnap =
-        await db
-          .collection("users")
-          .where(
-            "role",
-            "==",
-            "student"
-          )
-          .where(
-            "tuitionCode",
-            "==",
-            currentProfile.tuitionCode
-          )
-          .orderBy(
-            "xp",
-            "desc"
-          )
-          .get();
-
-
-      let tuitionRank =
-        "-";
-
-
-      tuitionSnap.docs
-        .forEach(
-          (doc,index)=>{
-
-            if(
-              doc.id ===
-              currentUser.uid
-            ){
-
-              tuitionRank =
-                index + 1;
-
-            }
-
-          }
-        );
-
-
-      document
-        .getElementById(
-          "tuitionRank"
-        )
-        .textContent =
-          tuitionRank;
-
-    }
-
-
-  }catch(error){
-
-    console.log(
-      "Rank calculation:",
-      error
-    );
-
-  }
+show("home");
 
 }
 
 
+/* SECURITY */
 
-/* ==========================================
-   SECURITY HELPER
-========================================== */
+function safe(x){
 
-function escapeHTML(value){
-
-  return String(value)
-
-    .replaceAll(
-      "&",
-      "&amp;"
-    )
-
-    .replaceAll(
-      "<",
-      "&lt;"
-    )
-
-    .replaceAll(
-      ">",
-      "&gt;"
-    )
-
-    .replaceAll(
-      '"',
-      "&quot;"
-    )
-
-    .replaceAll(
-      "'",
-      "&#039;"
-    );
+return String(x)
+.replaceAll("&","&amp;")
+.replaceAll("<","&lt;")
+.replaceAll(">","&gt;")
+.replaceAll('"',"&quot;")
+.replaceAll("'","&#039;");
 
 }
 
 
+/* START */
 
-/* ==========================================
-   START
-========================================== */
-
-document.addEventListener(
-  "DOMContentLoaded",
-  ()=>{
-
-    go("home");
-
-  }
-);
+show("home");
 
 </script>
 
