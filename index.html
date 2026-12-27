@@ -202,6 +202,11 @@ Made by KRISH
 const Config = {
   apiKey: "AIzaSyDahkLG-L0p7COYDYRzJ2wV42_cbO6AlqA",
   authDomain: "quizrank-a5c35.firebaseapp.com",
+  };
+
+  firebase.initializeApp(config);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
   projectId: "quizrank-a5c35",
   storageBucket: "quizrank-a5c35.firebasestorage.app",
   messagingSenderId: "789080253695",
