@@ -356,9 +356,8 @@ footer b{color:var(--blue)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-/* FIREBASE CONFIG */
-const firebaseConfig = {
-  AIzaSyDahkLG-L0p7COYDYRzJ2wV42_cbO6AlqA
+/const firebaseConfig = {
+  apiKey: "AIzaSyDahkLG-L0p7COYDYRzJ2wV42_cbO6AlqA",
   authDomain: "quizrank-a5c35.firebaseapp.com",
   projectId: "quizrank-a5c35",
   storageBucket: "quizrank-a5c35.firebasestorage.app",
@@ -367,7 +366,6 @@ const firebaseConfig = {
   measurementId: "G-2J47FN2WGM"
 };
 
-/* INITIALIZE ONLY ONCE */
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
