@@ -1,639 +1,813 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QUIZ RANK | Made by KRISH</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUIZ RANK — Made by KRISH</title>
+
 <style>
-:root{--blue:#2457e6;--orange:#ff8a25;--ink:#17223b;--line:#e8edf5}
+:root{
+  --blue:#2457f5;
+  --blue2:#123bc4;
+  --orange:#ff922e;
+  --bg:#f5f7fc;
+  --text:#17213b;
+  --muted:#778198;
+  --white:#fff;
+  --border:#e6eaf2;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7fc;color:var(--ink);font-family:Arial,sans-serif}
-header{background:white;border-bottom:1px solid var(--line)}
-nav{max-width:1050px;margin:auto;padding:15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.logo{font-size:23px;font-weight:900;color:var(--blue)}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+  background:white;
+  padding:16px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 2px 15px #17213b0b;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.logo{
+  font-size:23px;
+  font-weight:900;
+  color:var(--blue);
+}
 .logo span{color:var(--orange)}
-button{border:0;border-radius:11px;padding:12px 16px;font-weight:bold;cursor:pointer}
-nav button{background:white;color:#52617c}
-.primary{background:var(--blue);color:white}
+nav{display:flex;gap:9px;flex-wrap:wrap}
+nav button{
+  border:0;background:transparent;
+  padding:10px 12px;border-radius:10px;
+  color:var(--text);font-weight:700;
+}
+nav button:hover{background:#eef2ff;color:var(--blue)}
+.container{
+  width:min(1100px,92%);
+  margin:30px auto;
+}
+.hero{
+  background:linear-gradient(120deg,#1745d4,#3974ff);
+  color:white;padding:55px 35px;
+  border-radius:24px;
+  position:relative;overflow:hidden;
+}
+.hero h1{font-size:clamp(32px,6vw,55px);margin:0 0 15px}
+.hero p{font-size:17px;line-height:1.6;max-width:600px}
+.hero button{
+  background:var(--orange);color:#fff;
+  border:0;padding:14px 23px;border-radius:12px;
+  font-weight:800;margin-top:12px;
+}
+.card{
+  background:white;padding:24px;
+  border-radius:18px;margin:18px 0;
+  box-shadow:0 5px 25px #1b2a4b0b;
+  border:1px solid var(--border);
+}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:17px;
+}
+.feature h3{margin:8px 0}
+.feature p{color:var(--muted);line-height:1.5}
+h2{margin-top:0}
+input,select{
+  width:100%;padding:13px;
+  border:1px solid #dce2ef;
+  border-radius:10px;margin:7px 0 15px;
+  outline:none;background:white;
+}
+input:focus,select:focus{border-color:var(--blue)}
+label{font-weight:700;font-size:14px}
+.primary{
+  background:var(--blue);color:white;
+  border:0;border-radius:10px;padding:13px 18px;
+  font-weight:800;width:100%;
+}
+.primary:hover{background:var(--blue2)}
+.secondary{
+  background:#edf1ff;color:var(--blue);
+  border:0;border-radius:10px;padding:12px 16px;
+  font-weight:800;
+}
 .orange{background:var(--orange);color:white}
-.soft{background:#eaf0ff;color:var(--blue)}
-main{max-width:1050px;margin:25px auto;padding:0 15px}
-.hero{background:linear-gradient(120deg,#214fe0,#5682ff);color:white;border-radius:25px;padding:42px}
-.hero h1{font-size:clamp(38px,7vw,62px);margin:12px 0}
-.hero p{line-height:1.6;color:#e7edff}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:18px}
-.card,.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
-.card p,.muted{color:#71809b;line-height:1.5}
+.tabs{display:flex;gap:10px;margin-bottom:20px}
+.tabs button{
+  flex:1;border:1px solid var(--border);
+  background:white;padding:14px;border-radius:12px;
+  font-weight:800;
+}
+.tabs button.active{background:var(--blue);color:white}
 .hidden{display:none!important}
-.field{margin:13px 0}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
-input,select{width:100%;padding:13px;border:1px solid #dce3ef;border-radius:10px;font-size:16px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row>*{flex:1}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#f5f7ff;padding:14px;border-radius:12px}
-.stat strong{display:block;color:var(--blue);font-size:25px}
-.progress{height:9px;background:#e9eef8;border-radius:20px;overflow:hidden;margin:10px 0}
-.progress span{display:block;height:100%;width:0;background:var(--blue)}
-.option{display:block;width:100%;text-align:left;margin:8px 0;background:#f5f7fc;color:var(--ink);border:1px solid var(--line)}
-.option.selected{background:#eaf0ff;border-color:var(--blue)}
-table{width:100%;border-collapse:collapse}
-td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
-footer{text-align:center;color:#99a4b6;padding:25px}
-@media(max-width:650px){
-.cards{grid-template-columns:1fr}
-.hero{padding:28px 22px}
+.muted{color:var(--muted)}
+.notice{
+  background:#fff5e9;padding:13px;
+  border-radius:10px;color:#9a5b14;
+  margin:12px 0;line-height:1.5;
+}
+.success{
+  background:#e9fff1;color:#14763b;
+  padding:12px;border-radius:10px;margin:12px 0;
+}
+.error{
+  background:#fff0f0;color:#b42318;
+  padding:12px;border-radius:10px;margin:12px 0;
+}
+.stat{
+  background:#f1f5ff;padding:20px;
+  border-radius:14px;
+}
+.stat strong{font-size:27px;color:var(--blue);display:block}
+.stat span{color:var(--muted);font-size:13px}
+.code{
+  font-size:32px;font-weight:900;
+  letter-spacing:7px;color:var(--blue);
+  text-align:center;padding:15px;
+  background:#eff3ff;border-radius:12px;
+}
+.item{
+  padding:15px;border:1px solid var(--border);
+  border-radius:12px;margin:10px 0;
+}
+.item button{margin-top:10px}
+.option{
+  display:block;width:100%;text-align:left;
+  background:#f5f7fc;border:1px solid var(--border);
+  padding:13px;border-radius:10px;margin:9px 0;
+}
+.option.selected{border:2px solid var(--blue);background:#edf2ff}
+footer{
+  text-align:center;padding:30px;color:var(--muted);
+  margin-top:50px;background:white;
+}
+footer b{color:var(--blue)}
+#message{margin:12px 0}
+@media(max-width:600px){
+  header{padding:13px 4%;align-items:flex-start;gap:8px;flex-direction:column}
+  nav{width:100%}
+  nav button{padding:8px}
+  .hero{padding:35px 22px}
+  .card{padding:18px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<nav>
-<div class="logo">QUIZ <span>RANK</span></div>
-<div>
-<button onclick="show('home')">Home</button>
-<button onclick="show('join')">Join Tuition</button>
-<button onclick="show('board')">Leaderboard</button>
-<button id="loginNav" onclick="show('auth')">Login / Signup</button>
-<button id="logoutNav" class="hidden" onclick="logout()">Logout</button>
-</div>
-</nav>
+  <div class="logo">QUIZ <span>RANK</span></div>
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('login')">Login</button>
+    <button onclick="showPage('dashboard')">Dashboard</button>
+    <button onclick="showLeaderboard()">Leaderboard</button>
+    <button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
+  </nav>
 </header>
 
-<main>
+<main class="container">
 
+<div id="message"></div>
+
+<!-- HOME -->
 <section id="home">
-<div class="hero">
-<small>PLAY • LEVEL UP • RANK HIGH</small>
-<h1>Think Fast.<br>Rank Higher.</h1>
-<p>Quizzes khelo, XP kamao aur leaderboard par apni jagah banao.</p>
-<button class="orange" onclick="show('auth')">GET STARTED →</button>
-</div>
-<div class="cards">
-<div class="card"><h2>🎯 Practice</h2><p>MCQ questions solve karke learning strong karo.</p></div>
-<div class="card"><h2>⚡ Earn XP</h2><p>Sahi jawab par XP kamao aur level badhao.</p></div>
-<div class="card"><h2>🏆 Rank Up</h2><p>Leaderboard par apni progress dekho.</p></div>
-</div>
+  <div class="hero">
+    <h1>PLAY. LEVEL UP.<br>RANK HIGH.</h1>
+    <p>Learn, play and compete. Take quizzes, earn XP and climb the leaderboard with QUIZ RANK.</p>
+    <button onclick="showPage('login')">GET STARTED →</button>
+  </div>
+
+  <div class="grid" style="margin-top:22px">
+    <div class="card feature">
+      <h3>🎓 Teacher Zone</h3>
+      <p>Create tuition groups, share codes and create MCQ tests for your students.</p>
+    </div>
+    <div class="card feature">
+      <h3>📚 Student Zone</h3>
+      <p>Join a tuition, attempt quizzes and improve your XP and level.</p>
+    </div>
+    <div class="card feature">
+      <h3>🏆 Leaderboard</h3>
+      <p>See your rank and compare your progress with other students.</p>
+    </div>
+  </div>
 </section>
 
-<section id="auth" class="panel hidden">
-<h2>Welcome to Quiz Rank</h2>
-<p class="muted">Account banao ya login karo.</p>
-<div class="field"><label>Full Name (Signup)</label><input id="name" placeholder="Your name"></div>
-<div class="field"><label>Email</label><input id="email" type="email" placeholder="Email"></div>
-<div class="field"><label>Password</label><input id="password" type="password" placeholder="At least 6 characters"></div>
-<div class="field"><label>Account Type</label>
-<select id="role"><option value="student">Student</option><option value="teacher">Teacher</option></select></div>
-<div class="row">
-<button class="primary" onclick="signup()">Create Account</button>
-<button class="soft" onclick="login()">Login</button>
-</div>
-<p id="authMsg" class="muted"></p>
+<!-- LOGIN -->
+<section id="login" class="hidden">
+  <div class="card">
+    <h2 style="text-align:center">Welcome to QUIZ RANK</h2>
+    <p class="muted" style="text-align:center">Choose your account type</p>
+
+    <div class="tabs">
+      <button id="teacherTab" class="active" onclick="selectRole('teacher')">👨‍🏫 Teacher</button>
+      <button id="studentTab" onclick="selectRole('student')">🎓 Student</button>
+    </div>
+
+    <div id="teacherForm">
+      <h2>Teacher Account</h2>
+      <div id="teacherSignupFields">
+        <label>Institution Name</label>
+        <input id="institution" placeholder="Enter institution name">
+        <label>Teacher Name</label>
+        <input id="teacherName" placeholder="Enter teacher name">
+      </div>
+      <label>Gmail</label>
+      <input id="teacherEmail" type="email" placeholder="Enter Gmail">
+      <label>Password</label>
+      <input id="teacherPassword" type="password" placeholder="Minimum 6 characters">
+      <button class="primary" onclick="teacherLogin()">LOGIN</button>
+      <button class="secondary" style="width:100%;margin-top:10px" onclick="teacherSignup()">CREATE TEACHER ACCOUNT</button>
+    </div>
+
+    <div id="studentForm" class="hidden">
+      <h2>Student Account</h2>
+      <div id="studentSignupFields">
+        <label>Student Name</label>
+        <input id="studentName" placeholder="Enter your name">
+      </div>
+      <label>Gmail</label>
+      <input id="studentEmail" type="email" placeholder="Enter Gmail">
+      <label>Password</label>
+      <input id="studentPassword" type="password" placeholder="Minimum 6 characters">
+      <label>Tuition Code (Optional)</label>
+      <input id="studentCode" placeholder="Enter 6 digit code">
+      <button class="primary" onclick="studentLogin()">LOGIN</button>
+      <button class="secondary" style="width:100%;margin-top:10px" onclick="studentSignup()">CREATE STUDENT ACCOUNT</button>
+      <p class="muted">You can create an account without a Tuition Code and join later.</p>
+    </div>
+  </div>
 </section>
 
-<section id="student" class="panel hidden">
-<h2 id="welcome">Student Dashboard</h2>
-<div class="stats">
-<div class="stat"><strong id="xp">0</strong>XP</div>
-<div class="stat"><strong id="level">1</strong>Level</div>
-<div class="stat"><strong id="tuitionLabel">—</strong>Tuition</div>
-</div>
-<p class="muted">Next level progress</p>
-<div class="progress"><span id="xpbar"></span></div>
-<div class="row">
-<button class="primary" onclick="show('join')">Join Tuition</button>
-<button class="orange" onclick="startQuiz()">Start Quiz</button>
-<button class="soft" onclick="show('board')">Leaderboard</button>
-</div>
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden">
+  <div class="card">
+    <h2 id="welcome">Dashboard</h2>
+    <p id="userInfo" class="muted"></p>
+  </div>
+
+  <div id="teacherDashboard" class="hidden">
+    <div class="card">
+      <h2>🏫 Create Tuition</h2>
+      <label>Tuition Name</label>
+      <input id="tuitionName" placeholder="Enter tuition name">
+      <label>Class</label>
+      <select id="tuitionClass">
+        <option value="">Select Class</option>
+        <option>Class 9</option><option>Class 10</option>
+        <option>Class 11</option><option>Class 12</option>
+      </select>
+      <button class="primary" onclick="createTuition()">CREATE TUITION CODE</button>
+      <div id="newCode"></div>
+    </div>
+
+    <div class="card">
+      <h2>📝 Create MCQ Test</h2>
+      <label>Select Tuition</label>
+      <select id="teacherTuition"></select>
+      <label>Question</label>
+      <input id="questionText" placeholder="Write your question">
+      <label>Option A</label><input id="opt0" placeholder="Option A">
+      <label>Option B</label><input id="opt1" placeholder="Option B">
+      <label>Option C</label><input id="opt2" placeholder="Option C">
+      <label>Option D</label><input id="opt3" placeholder="Option D">
+      <label>Correct Answer</label>
+      <select id="correctAnswer">
+        <option value="0">Option A</option>
+        <option value="1">Option B</option>
+        <option value="2">Option C</option>
+        <option value="3">Option D</option>
+      </select>
+      <button class="primary" onclick="addQuestion()">ADD QUESTION</button>
+    </div>
+
+    <div class="card">
+      <h2>My Tuitions</h2>
+      <div id="teacherTuitions"></div>
+    </div>
+  </div>
+
+  <div id="studentDashboard" class="hidden">
+    <div class="grid">
+      <div class="stat"><strong id="xpValue">0</strong><span>Total XP</span></div>
+      <div class="stat"><strong id="levelValue">1</strong><span>Level</span></div>
+      <div class="stat"><strong id="rankValue">-</strong><span>Overall Rank</span></div>
+    </div>
+
+    <div class="card">
+      <h2>🔗 Join Tuition</h2>
+      <label>Six Digit Tuition Code</label>
+      <input id="joinCode" maxlength="6" placeholder="Enter code">
+      <button class="primary" onclick="joinTuition()">JOIN TUITION</button>
+    </div>
+
+    <div class="card">
+      <h2>📚 My Tuitions</h2>
+      <div id="studentTuitions"></div>
+    </div>
+
+    <div class="card">
+      <h2>📝 Available Tests</h2>
+      <div id="studentTests"></div>
+    </div>
+  </div>
 </section>
 
-<section id="join" class="panel hidden">
-<h2>Join a Tuition</h2>
-<p class="muted">Teacher se mila 6-digit code enter karo.</p>
-<div class="field"><label>Tuition Code</label><input id="joinCode" maxlength="6" inputmode="numeric" placeholder="123456"></div>
-<button class="primary" onclick="joinTuition()">Join Now</button>
-<p id="joinMsg" class="muted"></p>
+<!-- QUIZ -->
+<section id="quizPage" class="hidden">
+  <div class="card">
+    <h2 id="quizTitle">Quiz</h2>
+    <p id="quizProgress" class="muted"></p>
+    <div class="stat"><strong id="timerText">20</strong><span>Seconds Remaining</span></div>
+    <h3 id="quizQuestion"></h3>
+    <div id="quizOptions"></div>
+    <button class="primary" onclick="nextQuestion()">NEXT QUESTION</button>
+    <div id="quizResult"></div>
+  </div>
 </section>
 
-<section id="teacher" class="panel hidden">
-<h2>Teacher Dashboard</h2>
-
-<div class="field">
-<label>Tuition Name</label>
-<input id="tuitionName" placeholder="Class 11 Science">
-</div>
-
-<div class="field">
-<label>Class</label>
-<select id="className">
-<option>9</option>
-<option>10</option>
-<option>11</option>
-<option>12</option>
-</select>
-</div>
-
-<button class="primary" onclick="createTuition()">Create Tuition</button>
-<p id="teacherMsg" class="muted"></p>
-
-<hr>
-<h3>Add MCQ Question</h3>
-
-<div class="field">
-<label>Question</label>
-<input id="qText" placeholder="Write question">
-</div>
-
-<div class="field"><label>Option A</label><input id="op0"></div>
-<div class="field"><label>Option B</label><input id="op1"></div>
-<div class="field"><label>Option C</label><input id="op2"></div>
-<div class="field"><label>Option D</label><input id="op3"></div>
-
-<div class="field">
-<label>Correct Answer</label>
-<select id="answer">
-<option value="0">A</option>
-<option value="1">B</option>
-<option value="2">C</option>
-<option value="3">D</option>
-</select>
-</div>
-
-<button class="orange" onclick="addQuestion()">Save Question</button>
-<p id="questionMsg" class="muted"></p>
-</section>
-
-<section id="quiz" class="panel hidden">
-<div class="row">
-<h2>Quick Quiz</h2>
-<strong id="timer">20 sec</strong>
-</div>
-
-<div class="progress"><span id="timerBar"></span></div>
-<p id="qCount" class="muted"></p>
-<h3 id="questionText"></h3>
-<div id="options"></div>
-<p id="answerMsg" class="muted"></p>
-
-<button id="nextBtn" class="primary" onclick="nextQuestion()" disabled>
-Next →
-</button>
-</section>
-
-<section id="board" class="panel hidden">
-<h2>🏆 Leaderboard</h2>
-<div id="boardContent" class="muted">Loading...</div>
+<!-- LEADERBOARD -->
+<section id="leaderboard" class="hidden">
+  <div class="card">
+    <h2>🏆 Global Leaderboard</h2>
+    <div id="leaderboardList">Loading...</div>
+  </div>
 </section>
 
 </main>
 
 <footer>
-QUIZ RANK · PLAY • LEVEL UP • RANK HIGH<br>
-Made by KRISH
+  <b>QUIZ RANK</b><br>
+  PLAY • LEVEL UP • RANK HIGH<br><br>
+  Made by KRISH
 </footer>
 
+<!-- FIREBASE -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-
+/* FIREBASE CONFIG */
 const firebaseConfig = {
-  apiKey: "AIzaSyDahkLG-L0p7COYDYRzJ2wV42_cbO6AlqA",
+  apiKey: "AIzaSyDahkLG-Lp0k7COYDYRzJ2wV42_cbO6AlqA",
   authDomain: "quizrank-a5c35.firebaseapp.com",
-  };
-
-  firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth();
-  const db = firebase.firestore();
-projectId: "quizrank-a5c35",
-storageBucket: "...",
-messagingSenderId: "...",
-appId: "...",
-measurementId: "...",
+  projectId: "quizrank-a5c35",
+  storageBucket: "quizrank-a5c35.firebasestorage.app",
+  messagingSenderId: "789080253695",
+  appId: "1:789080253695:web:385fa37742a8d7a0d098ca",
+  measurementId: "G-2J47FN2WGM"
 };
 
-
+/* INITIALIZE ONLY ONCE */
+firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
 let currentUser = null;
 let profile = null;
-let activeCode = "";
-let questions = [];
-let questionIndex = 0;
-let selectedAnswer = -1;
-let locked = false;
-let seconds = 20;
-let timer = null;
+let selectedRole = "teacher";
+let activeQuiz = [];
+let quizIndex = 0;
+let quizScore = 0;
+let chosenAnswer = -1;
+let quizTimer = null;
+let secondsLeft = 20;
+let activeQuizTitle = "";
+let activeQuizCode = "";
 
-function el(id) {
-return document.getElementById(id);
+function el(id){return document.getElementById(id)}
+
+function message(text,type="success"){
+  el("message").innerHTML =
+    `<div class="${type}">${escapeHTML(text)}</div>`;
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function show(id) {
-document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
-el(id).classList.remove("hidden");
-window.scrollTo(0,0);
-if(id === "board") loadBoard();
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
 }
 
-function message(id,text) {
-el(id).textContent = text;
+function showPage(page){
+  ["home","login","dashboard","quizPage","leaderboard"].forEach(id=>{
+    el(id).classList.add("hidden");
+  });
+  el(page).classList.remove("hidden");
+  if(page==="dashboard") loadDashboard();
+  if(page==="leaderboard") loadLeaderboard();
+  window.scrollTo(0,0);
 }
 
-async function signup() {
-let name = el("name").value.trim();
-let email = el("email").value.trim();
-let password = el("password").value;
-let role = el("role").value;
-
-if(!name || !email || password.length < 6) {
-return message("authMsg","Naam, email aur 6+ character password bharo.");
+function selectRole(role){
+  selectedRole=role;
+  el("teacherForm").classList.toggle("hidden",role!=="teacher");
+  el("studentForm").classList.toggle("hidden",role!=="student");
+  el("teacherTab").classList.toggle("active",role==="teacher");
+  el("studentTab").classList.toggle("active",role==="student");
 }
 
-try {
-let result = await auth.createUserWithEmailAndPassword(email,password);
+function getEmail(id){return el(id).value.trim()}
+function getPassword(id){return el(id).value}
 
-await db.collection("users").doc(result.user.uid).set({
-uid: result.user.uid,
-name: name,
-email: email,
-role: role,
-xp: 0,
-level: 1,
-tuitionCode: "",
-tuitionName: "",
-createdAt: firebase.firestore.FieldValue.serverTimestamp()
+async function teacherSignup(){
+  const institution=el("institution").value.trim();
+  const name=el("teacherName").value.trim();
+  const email=getEmail("teacherEmail");
+  const password=getPassword("teacherPassword");
+
+  if(!institution||!name||!email||!password)
+    return message("Please fill all teacher details.","error");
+
+  try{
+    const cred=await auth.createUserWithEmailAndPassword(email,password);
+    await db.collection("users").doc(cred.user.uid).set({
+      uid:cred.user.uid,name:name,teacherName:name,
+      institutionName:institution,email:email,
+      role:"teacher",createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    message("Teacher account created successfully!");
+  }catch(e){message(e.message,"error")}
+}
+
+async function studentSignup(){
+  const name=el("studentName").value.trim();
+  const email=getEmail("studentEmail");
+  const password=getPassword("studentPassword");
+  const code=el("studentCode").value.trim();
+
+  if(!name||!email||!password)
+    return message("Please fill name, Gmail and password.","error");
+
+  try{
+    const cred=await auth.createUserWithEmailAndPassword(email,password);
+    await db.collection("users").doc(cred.user.uid).set({
+      uid:cred.user.uid,name:name,email:email,
+      role:"student",xp:0,level:1,tuitionCode:"",
+      tuitionCodes:[],
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    profile=(await db.collection("users").doc(cred.user.uid).get()).data();
+    if(code) await joinTuition(code);
+    message("Student account created successfully!");
+    showPage("dashboard");
+  }catch(e){message(e.message,"error")}
+}
+
+async function teacherLogin(){
+  const email=getEmail("teacherEmail");
+  const password=getPassword("teacherPassword");
+  if(!email||!password)return message("Enter Gmail and password.","error");
+
+  try{
+    const cred=await auth.signInWithEmailAndPassword(email,password);
+    const doc=await db.collection("users").doc(cred.user.uid).get();
+    if(!doc.exists||doc.data().role!=="teacher"){
+      await auth.signOut();
+      return message("This is not a teacher account.","error");
+    }
+    profile=doc.data();
+    showPage("dashboard");
+  }catch(e){message(e.message,"error")}
+}
+
+async function studentLogin(){
+  const email=getEmail("studentEmail");
+  const password=getPassword("studentPassword");
+  if(!email||!password)return message("Enter Gmail and password.","error");
+
+  try{
+    const cred=await auth.signInWithEmailAndPassword(email,password);
+    const doc=await db.collection("users").doc(cred.user.uid).get();
+    if(!doc.exists||doc.data().role!=="student"){
+      await auth.signOut();
+      return message("This is not a student account.","error");
+    }
+    profile=doc.data();
+    showPage("dashboard");
+  }catch(e){message(e.message,"error")}
+}
+
+async function logout(){
+  await auth.signOut();
+  profile=null;
+  showPage("home");
+  message("Logged out successfully.");
+}
+
+auth.onAuthStateChanged(async user=>{
+  currentUser=user;
+  el("logoutBtn").classList.toggle("hidden",!user);
+  if(user){
+    try{
+      const doc=await db.collection("users").doc(user.uid).get();
+      profile=doc.exists?doc.data():null;
+    }catch(e){
+      message("Profile loading error: "+e.message,"error");
+    }
+  }else{
+    profile=null;
+  }
 });
 
-await loadProfile(result.user);
+async function loadDashboard(){
+  if(!currentUser||!profile){
+    showPage("login");
+    return;
+  }
+  el("welcome").textContent="Welcome, "+(profile.name||"User");
+  el("userInfo").textContent=(profile.role||"").toUpperCase()+" • "+(profile.email||"");
 
-} catch(error) {
-message("authMsg",error.message);
-}
-}
+  const teacher=profile.role==="teacher";
+  el("teacherDashboard").classList.toggle("hidden",!teacher);
+  el("studentDashboard").classList.toggle("hidden",teacher);
 
-async function login() {
-try {
-await auth.signInWithEmailAndPassword(
-el("email").value.trim(),
-el("password").value
-);
-} catch(error) {
-message("authMsg",error.message);
-}
+  if(teacher) await loadTeacherTuitions();
+  else await loadStudentData();
 }
 
-async function logout() {
-await auth.signOut();
-currentUser = null;
-profile = null;
-el("loginNav").classList.remove("hidden");
-el("logoutNav").classList.add("hidden");
-show("home");
+function makeCode(){
+  return String(Math.floor(100000+Math.random()*900000));
 }
 
-auth.onAuthStateChanged(async user => {
-if(user) {
-currentUser = user;
-try {
-await loadProfile(user);
-} catch(error) {
-console.error(error);
-}
-} else {
-currentUser = null;
-profile = null;
-}
-});
+async function createTuition(){
+  if(!profile||profile.role!=="teacher")return;
+  const name=el("tuitionName").value.trim();
+  const className=el("tuitionClass").value;
+  if(!name||!className)return message("Enter tuition name and class.","error");
 
-async function loadProfile(user) {
-currentUser = user;
-
-let ref = db.collection("users").doc(user.uid);
-let snap = await ref.get();
-
-if(!snap.exists) {
-await ref.set({
-uid: user.uid,
-name: user.displayName || "Student",
-email: user.email || "",
-role: "student",
-xp: 0,
-level: 1,
-tuitionCode: "",
-tuitionName: ""
-});
-snap = await ref.get();
+  try{
+    let code=makeCode();
+    let ref=db.collection("tuitions").doc(code);
+    let existing=await ref.get();
+    while(existing.exists){
+      code=makeCode();
+      ref=db.collection("tuitions").doc(code);
+      existing=await ref.get();
+    }
+    await ref.set({
+      code:code,name:name,className:className,
+      teacherId:currentUser.uid,
+      teacherName:profile.name||"",
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    el("newCode").innerHTML=`<div class="success">Tuition created! Share this code:</div><div class="code">${code}</div>`;
+    el("tuitionName").value="";
+    await loadTeacherTuitions();
+  }catch(e){message(e.message,"error")}
 }
 
-profile = snap.data();
+async function loadTeacherTuitions(){
+  try{
+    const snap=await db.collection("tuitions")
+      .where("teacherId","==",currentUser.uid).get();
+    el("teacherTuitions").innerHTML="";
+    el("teacherTuition").innerHTML='<option value="">Select Tuition</option>';
 
-el("loginNav").classList.add("hidden");
-el("logoutNav").classList.remove("hidden");
-
-if(profile.role === "teacher") {
-show("teacher");
-} else {
-updateStudent();
-show("student");
-}
-}
-
-function updateStudent() {
-if(!profile) return;
-
-el("welcome").textContent = "Hello, " + (profile.name || "Student");
-el("xp").textContent = profile.xp || 0;
-el("level").textContent = profile.level || 1;
-el("tuitionLabel").textContent = profile.tuitionName || "—";
-
-el("xpbar").style.width = ((profile.xp || 0) % 100) + "%";
+    snap.forEach(doc=>{
+      const d=doc.data();
+      el("teacherTuitions").innerHTML+=`
+        <div class="item">
+          <b>${escapeHTML(d.name)}</b> — ${escapeHTML(d.className)}
+          <div class="code">${escapeHTML(d.code)}</div>
+        </div>`;
+      el("teacherTuition").innerHTML+=
+        `<option value="${escapeHTML(d.code)}">${escapeHTML(d.name)} (${escapeHTML(d.code)})</option>`;
+    });
+    if(snap.empty)el("teacherTuitions").textContent="No tuition created yet.";
+  }catch(e){message(e.message,"error")}
 }
 
-async function createTuition() {
-if(!currentUser || profile.role !== "teacher") {
-return message("teacherMsg","Teacher account se login karo.");
+async function addQuestion(){
+  const code=el("teacherTuition").value;
+  const question=el("questionText").value.trim();
+  const options=[0,1,2,3].map(i=>el("opt"+i).value.trim());
+  const answer=Number(el("correctAnswer").value);
+
+  if(!code||!question||options.some(x=>!x))
+    return message("Select tuition and fill all question options.","error");
+
+  try{
+    await db.collection("tuitions").doc(code)
+      .collection("questions").add({
+        question:question,options:options,answer:answer,
+        teacherId:currentUser.uid,
+        createdAt:firebase.firestore.FieldValue.serverTimestamp()
+      });
+    message("Question added successfully!");
+    el("questionText").value="";
+    [0,1,2,3].forEach(i=>el("opt"+i).value="");
+  }catch(e){message(e.message,"error")}
 }
 
-let name = el("tuitionName").value.trim();
+async function joinTuition(givenCode){
+  const code=(givenCode||el("joinCode").value).trim();
+  if(!/^\d{6}$/.test(code))
+    return message("Enter a valid 6 digit Tuition Code.","error");
+  if(!currentUser||!profile||profile.role!=="student")
+    return message("Login as a student first.","error");
 
-if(!name) {
-return message("teacherMsg","Tuition name likho.");
+  try{
+    const ref=db.collection("tuitions").doc(code);
+    const doc=await ref.get();
+    if(!doc.exists)return message("Tuition Code not found.","error");
+
+    const codes=profile.tuitionCodes||[];
+    if(codes.includes(code))return message("Already joined this tuition.","error");
+
+    codes.push(code);
+    await db.collection("users").doc(currentUser.uid).update({
+      tuitionCodes:codes,
+      tuitionCode:code
+    });
+    profile.tuitionCodes=codes;
+    profile.tuitionCode=code;
+    el("joinCode").value="";
+    message("Tuition joined successfully!");
+    await loadStudentData();
+  }catch(e){message(e.message,"error")}
 }
 
-let code = String(Math.floor(100000 + Math.random() * 900000));
+async function loadStudentData(){
+  if(!profile)return;
+  const xp=Number(profile.xp||0);
+  el("xpValue").textContent=xp;
+  el("levelValue").textContent=profile.level||Math.floor(xp/100)+1;
 
-try {
-await db.collection("tuitions").doc(code).set({
-code: code,
-name: name,
-className: el("className").value,
-teacherId: currentUser.uid,
-createdAt: firebase.firestore.FieldValue.serverTimestamp()
-});
+  const codes=profile.tuitionCodes||
+    (profile.tuitionCode?[profile.tuitionCode]:[]);
 
-activeCode = code;
+  el("studentTuitions").innerHTML="";
+  el("studentTests").innerHTML="";
 
-message("teacherMsg","Tumhara Tuition Code: " + code + " — ise students ke saath share karo.");
+  if(!codes.length){
+    el("studentTuitions").textContent="You have not joined any tuition yet.";
+    el("studentTests").textContent="Join a tuition to see available tests.";
+  }
 
-} catch(error) {
-message("teacherMsg",error.message);
-}
-}
+  for(const code of codes){
+    try{
+      const doc=await db.collection("tuitions").doc(code).get();
+      if(!doc.exists)continue;
+      const d=doc.data();
+      el("studentTuitions").innerHTML+=`
+        <div class="item"><b>${escapeHTML(d.name)}</b>
+        <p class="muted">${escapeHTML(d.className)} • Code: ${escapeHTML(code)}</p></div>`;
 
-async function addQuestion() {
-if(!activeCode) {
-return message("questionMsg","Pehle tuition create karo.");
-}
+      const questions=await db.collection("tuitions").doc(code)
+        .collection("questions").get();
 
-let question = el("qText").value.trim();
-let options = [0,1,2,3].map(i => el("op"+i).value.trim());
-
-if(!question || options.some(x => !x)) {
-return message("questionMsg","Question aur chaaron options bharo.");
-}
-
-try {
-await db.collection("tuitions").doc(activeCode)
-.collection("questions").add({
-question: question,
-options: options,
-answer: Number(el("answer").value),
-teacherId: currentUser.uid,
-createdAt: firebase.firestore.FieldValue.serverTimestamp()
-});
-
-message("questionMsg","Question successfully save ho gaya!");
-
-el("qText").value = "";
-[0,1,2,3].forEach(i => el("op"+i).value = "");
-
-} catch(error) {
-message("questionMsg",error.message);
-}
+      if(questions.empty){
+        el("studentTests").innerHTML+=`<div class="item">No questions available in ${escapeHTML(d.name)} yet.</div>`;
+      }else{
+        el("studentTests").innerHTML+=`
+          <div class="item">
+          <b>${escapeHTML(d.name)}</b>
+          <p class="muted">${questions.size} questions</p>
+          <button class="primary" onclick="startQuiz('${code}')">START TEST</button>
+          </div>`;
+      }
+    }catch(e){message(e.message,"error")}
+  }
+  await updateRank();
 }
 
-async function joinTuition() {
-if(!currentUser || !profile) {
-return message("joinMsg","Pehle login karo.");
+async function updateRank(){
+  try{
+    const snap=await db.collection("users")
+      .where("role","==","student")
+      .orderBy("xp","desc").get();
+    let rank=0;
+    snap.forEach(doc=>{
+      rank++;
+      if(doc.id===currentUser.uid)el("rankValue").textContent=rank;
+    });
+  }catch(e){el("rankValue").textContent="-"}
 }
 
-let code = el("joinCode").value.trim();
+async function startQuiz(code){
+  try{
+    const snap=await db.collection("tuitions").doc(code)
+      .collection("questions").get();
+    activeQuiz=[];
+    snap.forEach(doc=>activeQuiz.push({id:doc.id,...doc.data()}));
+    if(!activeQuiz.length)return message("No questions available.","error");
 
-if(!/^\d{6}$/.test(code)) {
-return message("joinMsg","6-digit tuition code enter karo.");
+    activeQuizTitle="Tuition Test";
+    activeQuizCode=code;
+    quizIndex=0;
+    quizScore=0;
+    showPage("quizPage");
+    renderQuestion();
+  }catch(e){message(e.message,"error")}
 }
 
-try {
-let ref = db.collection("tuitions").doc(code);
-let snap = await ref.get();
+function renderQuestion(){
+  clearInterval(quizTimer);
+  if(quizIndex>=activeQuiz.length)return finishQuiz();
 
-if(!snap.exists) {
-return message("joinMsg","Tuition code nahi mila.");
+  const q=activeQuiz[quizIndex];
+  chosenAnswer=-1;
+  secondsLeft=20;
+  el("quizTitle").textContent=activeQuizTitle;
+  el("quizProgress").textContent=`Question ${quizIndex+1} of ${activeQuiz.length}`;
+  el("quizQuestion").textContent=q.question;
+  el("quizResult").textContent="";
+  el("timerText").textContent=secondsLeft;
+
+  el("quizOptions").innerHTML=q.options.map((option,i)=>`
+    <button class="option" onclick="chooseAnswer(${i},this)">
+    ${String.fromCharCode(65+i)}. ${escapeHTML(option)}
+    </button>`).join("");
+
+  quizTimer=setInterval(()=>{
+    secondsLeft--;
+    el("timerText").textContent=secondsLeft;
+    if(secondsLeft<=0){
+      clearInterval(quizTimer);
+      nextQuestion();
+    }
+  },1000);
 }
 
-await db.collection("users").doc(currentUser.uid).update({
-tuitionCode: code,
-tuitionName: snap.data().name
-});
-
-profile.tuitionCode = code;
-profile.tuitionName = snap.data().name;
-
-updateStudent();
-message("joinMsg","Tuition successfully join ho gayi!");
-
-} catch(error) {
-message("joinMsg",error.message);
-}
+function chooseAnswer(index,button){
+  chosenAnswer=index;
+  document.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));
+  button.classList.add("selected");
 }
 
-async function startQuiz() {
-if(!currentUser) return show("auth");
-
-if(!profile.tuitionCode) {
-return alert("Pehle tuition join karo.");
+function nextQuestion(){
+  clearInterval(quizTimer);
+  if(chosenAnswer===Number(activeQuiz[quizIndex].answer))quizScore++;
+  quizIndex++;
+  renderQuestion();
 }
 
-try {
-let snap = await db.collection("tuitions")
-.doc(profile.tuitionCode)
-.collection("questions").get();
+async function finishQuiz(){
+  clearInterval(quizTimer);
+  const earned=quizScore*20;
+  const oldXP=Number(profile.xp||0);
+  const newXP=oldXP+earned;
+  const newLevel=Math.floor(newXP/100)+1;
 
-questions = snap.docs.map(d => d.data());
+  el("quizTitle").textContent="Test Completed!";
+  el("quizProgress").textContent="";
+  el("quizQuestion").textContent=`Your Score: ${quizScore}/${activeQuiz.length}`;
+  el("quizOptions").innerHTML=`
+    <div class="success">
+      Correct answers: ${quizScore}<br>
+      XP Earned: +${earned}<br>
+      Total XP: ${newXP}<br>
+      Level: ${newLevel}
+    </div>`;
+  el("quizResult").innerHTML='<button class="primary" onclick="showPage(\'dashboard\')">BACK TO DASHBOARD</button>';
 
-if(questions.length === 0) {
-return alert("Is tuition mein abhi questions nahi hain.");
+  try{
+    await db.collection("users").doc(currentUser.uid).update({
+      xp:newXP,level:newLevel
+    });
+    profile.xp=newXP;
+    profile.level=newLevel;
+  }catch(e){message("Score could not be saved: "+e.message,"error")}
 }
 
-questions.sort(() => Math.random() - 0.5);
-
-questionIndex = 0;
-show("quiz");
-renderQuestion();
-
-} catch(error) {
-alert(error.message);
-}
+async function showLeaderboard(){
+  showPage("leaderboard");
 }
 
-function renderQuestion() {
-clearInterval(timer);
-
-selectedAnswer = -1;
-locked = false;
-seconds = 20;
-
-el("nextBtn").disabled = true;
-
-let q = questions[questionIndex];
-
-el("qCount").textContent =
-"Question " + (questionIndex+1) + " of " + questions.length;
-
-el("questionText").textContent = q.question;
-el("answerMsg").textContent = "";
-el("timer").textContent = "20 sec";
-el("timerBar").style.width = "100%";
-
-let box = el("options");
-box.innerHTML = "";
-
-q.options.forEach((option,index) => {
-let button = document.createElement("button");
-button.className = "option";
-button.textContent = String.fromCharCode(65+index) + ". " + option;
-
-button.onclick = () => {
-if(locked) return;
-
-selectedAnswer = index;
-
-document.querySelectorAll(".option").forEach((b,i) => {
-b.classList.toggle("selected",i === index);
-});
-
-el("nextBtn").disabled = false;
-};
-
-box.appendChild(button);
-});
-
-timer = setInterval(() => {
-seconds--;
-
-el("timer").textContent = seconds + " sec";
-el("timerBar").style.width = (seconds/20*100) + "%";
-
-if(seconds <= 0) {
-gradeAnswer(-1);
+async function loadLeaderboard(){
+  el("leaderboardList").textContent="Loading...";
+  try{
+    const snap=await db.collection("users")
+      .where("role","==","student")
+      .orderBy("xp","desc").limit(50).get();
+    el("leaderboardList").innerHTML="";
+    let rank=0;
+    snap.forEach(doc=>{
+      rank++;
+      const d=doc.data();
+      el("leaderboardList").innerHTML+=`
+        <div class="item">
+          <b>#${rank} ${escapeHTML(d.name||"Student")}</b>
+          <span style="float:right;color:var(--blue);font-weight:bold">${Number(d.xp||0)} XP</span>
+          <p class="muted">Level ${Number(d.level||1)}</p>
+        </div>`;
+    });
+    if(snap.empty)el("leaderboardList").textContent="No students yet.";
+  }catch(e){
+    el("leaderboardList").textContent="Error: "+e.message;
+  }
 }
-},1000);
-}
-
-async function gradeAnswer(answer) {
-if(locked) return;
-
-locked = true;
-clearInterval(timer);
-
-let correct = Number(questions[questionIndex].answer) === answer;
-
-document.querySelectorAll(".option").forEach((button,index) => {
-button.disabled = true;
-
-if(index === Number(questions[questionIndex].answer)) {
-button.style.borderColor = "#16a36a";
-}
-});
-
-el("answerMsg").textContent = correct
-? "Correct! +20 XP 🎉"
-: "Keep practising!";
-
-if(correct) {
-try {
-let newXP = (Number(profile.xp) || 0) + 20;
-let newLevel = Math.floor(newXP / 100) + 1;
-
-await db.collection("users").doc(currentUser.uid).update({
-xp: newXP,
-level: newLevel
-});
-
-profile.xp = newXP;
-profile.level = newLevel;
-
-updateStudent();
-
-} catch(error) {
-console.error(error);
-}
-}
-
-el("nextBtn").disabled = false;
-}
-
-async function nextQuestion() {
-if(!locked) {
-if(selectedAnswer < 0) return;
-await gradeAnswer(selectedAnswer);
-return;
-}
-
-questionIndex++;
-
-if(questionIndex >= questions.length) {
-clearInterval(timer);
-alert("Quiz complete! Your XP has been updated.");
-show("student");
-} else {
-renderQuestion();
-}
-}
-
-async function loadBoard() {
-try {
-let snap = await db.collection("users")
-.orderBy("xp","desc")
-.limit(20)
-.get();
-
-if(snap.empty) {
-el("boardContent").textContent = "Abhi koi score nahi hai.";
-return;
-}
-
-let html = "<table><tr><th>Rank</th><th>Name</th><th>Level</th><th>XP</th></tr>";
-
-let rank = 0;
-
-snap.forEach(doc => {
-let user = doc.data();
-rank++;
-
-let name = String(user.name || "Learner")
-.replace(/[&<>]/g,"");
-
-html += "<tr><td>" + rank +
-"</td><td>" + name +
-"</td><td>" + (user.level || 1) +
-"</td><td>" + (user.xp || 0) +
-"</td></tr>";
-});
-
-el("boardContent").innerHTML = html + "</table>";
-
-} catch(error) {
-el("boardContent").textContent = "Error: " + error.message;
-}
-}
-
-show("home");
-
 </script>
 </body>
-</html>// 
+</html>
